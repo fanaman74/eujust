@@ -9,8 +9,8 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../../assets/vendor/cookieconsent.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../pages.css">
+  <link rel="stylesheet" href="../../styles.css?v=ab42615b6693">
+  <link rel="stylesheet" href="../../pages.css?v=7918b26dc108">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-shell " data-page="case-detail">
@@ -52,9 +52,24 @@
     <span class="brand__mark"><svg class="brand__symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 7h6L6 7ZM18 7l-3 7h6l-3-7Z"/></svg><span class="brand__just">EU JUST</span></span>
     <span class="brand__sub">Workplace rights<br>traced to source</span>
   </a>
-    <nav class="primary-nav" aria-label="Primary"><a href="../../cases/index.html" aria-current="page"><span>01</span>Court rulings</a><a href="../../pending/index.html"><span>02</span>Pending cases</a><a href="../../rules/index.html"><span>03</span>Rules & updates</a><a href="../../decisions/index.html"><span>04</span>Selected records</a><a href="../../discharge/index.html"><span>05</span>Budget discharge</a></nav>
+    <nav class="primary-nav" aria-label="Primary"><details class="ops-menu nav-group is-active">
+      <summary>Court rulings <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="ops-menu__panel">
+        <a href="../../cases/index.html" aria-current="page">Court rulings</a>
+        <a href="../../pending/index.html">Pending cases</a>
+      </div>
+    </details>
+<a href="../../rules/index.html">Rules &amp; updates</a>
+<details class="ops-menu nav-group">
+      <summary>Selected records <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="ops-menu__panel">
+        <a href="../../decisions/index.html">Selected records</a>
+        <a href="../../discharge/index.html">Budget discharge</a>
+      </div>
+    </details>
+<a href="../../belgian-law/index.html">Belgian Law</a></nav>
     <div class="masthead__tools">
-      <p class="masthead__check"><span class="live-dot"></span>Feed checked <time datetime="2026-11-28">28.11.26</time></p>
+      <p class="masthead__check"><span class="live-dot"></span>Feed checked <time datetime="2026-11-29">29.11.26</time></p>
       <details class="ops-menu">
         <summary>Operations <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
         <div class="ops-menu__panel">
@@ -71,11 +86,22 @@
 
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" aria-hidden="true">
     <p class="mobile-menu__label">Research file</p>
-    <a href="../../cases/index.html"><span>01</span>Court rulings<small>Daily feed from EUR-Lex</small></a>
-    <a href="../../pending/index.html"><span>02</span>Pending cases<small>Applications awaiting judgment</small></a>
-    <a href="../../rules/index.html"><span>03</span>Rules &amp; updates<small>Ombudsman, Commission, staff rules</small></a>
-    <a href="../../decisions/index.html"><span>04</span>Selected records<small>Editorial selection</small></a>
-    <a href="../../discharge/index.html"><span>05</span>Budget discharge<small>Parliament’s scrutiny cycle</small></a>
+    <details class="mobile-nav-group is-active">
+      <summary>Court rulings <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="mobile-nav-group__links">
+        <a href="../../cases/index.html" aria-current="page">Court rulings</a>
+        <a href="../../pending/index.html">Pending cases</a>
+      </div>
+    </details>
+<a href="../../rules/index.html">Rules &amp; updates</a>
+<details class="mobile-nav-group">
+      <summary>Selected records <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="mobile-nav-group__links">
+        <a href="../../decisions/index.html">Selected records</a>
+        <a href="../../discharge/index.html">Budget discharge</a>
+      </div>
+    </details>
+<a href="../../belgian-law/index.html">Belgian Law</a>
     <p class="mobile-menu__label">Operations</p>
     <a href="../../monitoring/index.html"><span>06</span>Monitoring<small>Source checks and schedule</small></a>
     <a class="mobile-menu__cta" href="../../cases/index.html">Find a ruling <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
@@ -125,7 +151,7 @@
           <div>
             <span class="source-box__label">Official source</span>
             <strong>EUR-Lex document 62017TJ0275</strong>
-            <span class="source-box__meta">Text retrieved 28 Nov 2026 · The linked document is the authority.</span>
+            <span class="source-box__meta">Text retrieved 29 Nov 2026 · The linked document is the authority.</span>
           </div>
           <a class="source-box__action" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017TJ0275" target="_blank" rel="noreferrer">Open source <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-ne"/></svg></a>
         </div>
@@ -203,10 +229,11 @@
         <li><a href="../../topics/index.html">Research topics</a></li>
         <li><a href="../../cases/index.html">Court rulings</a></li>
         <li><a href="../../case-insights/index.html">Court charts</a></li>
-        <li><a href="../../pending/index.html">Pending cases</a></li>
+        <li class="colophon__child"><a href="../../pending/index.html">Pending cases</a></li>
         <li><a href="../../rules/index.html">Rules &amp; updates</a></li>
         <li><a href="../../decisions/index.html">Selected records</a></li>
-        <li><a href="../../discharge/index.html">Budget discharge</a></li>
+        <li class="colophon__child"><a href="../../discharge/index.html">Budget discharge</a></li>
+        <li><a href="../../belgian-law/index.html">Belgian Law</a></li>
       </ul>
     </nav>
     <nav class="colophon__nav" aria-labelledby="footer-operations">
@@ -225,7 +252,7 @@
     </nav>
     <div class="colophon__meta">
       <p class="colophon__label">File status</p>
-      <p class="colophon__status"><span class="live-dot"></span>Feed checked 28 Nov 2026</p>
+      <p class="colophon__status"><span class="live-dot"></span>Feed checked 29 Nov 2026</p>
       <p class="colophon__label">Coverage</p>
       <p>85 collected rulings<br>4 official feeds<br>5 latest records</p>
       <p class="colophon__label">Disclaimer</p>
@@ -242,7 +269,7 @@
   <script src="../../cookie-consent.js"></script>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="../../pages.js"></script>
+  <script src="../../pages.js?v=eeb0b76000e9"></script>
   <script src="../../freshness.js"></script>
   <script src="../../freshness-banner.js"></script>
 </body>

@@ -27,7 +27,7 @@ npm start          # serve on 127.0.0.1:4173 (set HOST and PORT to change)
 
 `npm run daily-check` queries the Publications Office Cellar SPARQL endpoint for OJ C "case brought" notices and for new staff judgments and orders. It rewrites `data/pending.json` and `data/inbox.json`, appends the run to `data/monitoring.json`, then rebuilds. A pending list that shrinks by more than half is refused and the previous file is kept. `.github/workflows/daily-check.yml` runs it every day at 05:30 UTC (06:30 Europe/Brussels in winter), commits the data files to `main` so Railway redeploys, and opens a "Daily check failed" issue when a source fails. It can also be started by hand from the Actions tab. The old Windows task (`run-daily-check.cmd`, `register-daily-task.ps1`) still works for local runs but does not publish anything. Every page shows a warning banner when the last recorded check is more than 36 hours old (`freshness-banner.js`).
 
-Because the check runs on a local machine, new records reach the live site only when the regenerated `data/` files are committed and pushed.
+The Belgian Law check scans 14 calendar days of the public Etaamb publication index, matches legislation titles on workplace wellbeing, harassment and criminal-law topics, and links discoveries to the official Gazette by NUMAC. It retains the last successful results in `data/belgian-laws.json` when the index is unreachable, incomplete or more than seven days behind. The scheduled GitHub workflow publishes this file alongside the EU source results.
 
 `npm run harvest` refreshes the pending-case list. `node harvest-pending.mjs --enrich` also pulls parties and pleas from each notice text.
 

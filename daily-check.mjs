@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fetchPending, fetchPendingDetails, fetchRulings } from "./sources.mjs";
+import { BELGIAN_DATA_FILE, BELGIAN_SOURCE, fetchBelgianLaws } from "./belgian-laws.mjs";
 
 const SCHEDULE = { time: "06:30", timezone: "Europe/Brussels", cadence: "Daily" };
 const LOG_FILE = "data/monitoring.json";
@@ -146,6 +147,36 @@ try {
     note: describeError(error),
   });
   console.error(`rulings sweep failed: ${error.message}`);
+}
+
+/* ---------- source 3: Belgian workplace and criminal legislation ---------- */
+
+try {
+  const previous = readJson(BELGIAN_DATA_FILE, { records: [] });
+  const { through, records } = await fetchBelgianLaws(day);
+  if (previous.through && through < previous.through) {
+    throw new Error(`Latest indexed edition moved back from ${previous.through} to ${through}`);
+  }
+  const byNumac = new Map(previous.records.map((entry) => [entry.numac, entry]));
+  const fresh = records.filter((entry) => !byNumac.has(entry.numac));
+  for (const entry of records) byNumac.set(entry.numac, entry);
+  writeJson(BELGIAN_DATA_FILE, {
+    checkedOn: day,
+    through,
+    records: [...byNumac.values()].sort((a, b) => b.publicationDate.localeCompare(a.publicationDate) || a.numac.localeCompare(b.numac)),
+  });
+  sources.push({
+    ...BELGIAN_SOURCE,
+    status: "Success",
+    discovered: records.length,
+    new: fresh.length,
+    failed: 0,
+    note: `Indexed through ${through}; ${records.length} title matches, ${fresh.length} new`,
+  });
+  console.log(`Belgian Gazette through ${through}: ${records.length} matches, ${fresh.length} new`);
+} catch (error) {
+  sources.push({ ...BELGIAN_SOURCE, status: "Failed", discovered: 0, new: 0, failed: 1, note: describeError(error) });
+  console.error(`Belgian Gazette sweep failed: ${error.message}`);
 }
 
 /* ---------- run log ---------- */
