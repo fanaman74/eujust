@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { assembleStaticSite } from './scripts/static-output.mjs';
+import { BELGIAN_DATA_FILE, BELGIAN_SOURCE } from './belgian-laws.mjs';
 
 const site = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
 const cases = site.cases;
@@ -60,11 +61,14 @@ const sprite = `<svg class="svg-sprite" aria-hidden="true" focusable="false">
 </svg>`;
 
 const navItems = [
-  { key: "cases", label: "Court rulings", href: "cases/index.html", index: "01" },
-  { key: "pending", label: "Pending cases", href: "pending/index.html", index: "02" },
-  { key: "rules", label: "Rules & updates", href: "rules/index.html", index: "03" },
-  { key: "decisions", label: "Selected records", href: "decisions/index.html", index: "04" },
-  { key: "discharge", label: "Budget discharge", href: "discharge/index.html", index: "05" }
+  { key: "cases", label: "Court rulings", href: "cases/index.html", children: [
+    { key: "pending", label: "Pending cases", href: "pending/index.html" }
+  ] },
+  { key: "rules", label: "Rules & updates", href: "rules/index.html" },
+  { key: "decisions", label: "Selected records", href: "decisions/index.html", children: [
+    { key: "discharge", label: "Budget discharge", href: "discharge/index.html" }
+  ] },
+  { key: "belgian-law", label: "Belgian Law", href: "belgian-law/index.html" }
 ];
 
 function brand(root) {
@@ -75,12 +79,20 @@ function brand(root) {
 }
 
 function header(root, active) {
-  const nav = navItems
-    .map((item) => {
-      const current = item.key === active ? ' aria-current="page"' : "";
-      return `<a href="${root}${item.href}"${current}><span>${item.index}</span>${item.label}</a>`;
-    })
-    .join("");
+  const navLink = (item) => `<a href="${root}${item.href}"${item.key === active ? ' aria-current="page"' : ""}>${esc(item.label)}</a>`;
+  const navGroup = (item, mobile) => {
+    if (!item.children) return navLink(item);
+    const current = [item, ...item.children].some((entry) => entry.key === active);
+    return `<details class="${mobile ? "mobile-nav-group" : "ops-menu nav-group"}${current ? " is-active" : ""}">
+      <summary>${esc(item.label)} ${icon("chevron")}</summary>
+      <div class="${mobile ? "mobile-nav-group__links" : "ops-menu__panel"}">
+        ${navLink(item)}
+        ${item.children.map(navLink).join("")}
+      </div>
+    </details>`;
+  };
+  const nav = navItems.map((item) => navGroup(item, false)).join("\n");
+  const mobileNav = navItems.map((item) => navGroup(item, true)).join("\n");
 
   const opsActive = active === "monitoring";
 
@@ -106,11 +118,7 @@ function header(root, active) {
 
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" aria-hidden="true">
     <p class="mobile-menu__label">Research file</p>
-    <a href="${root}cases/index.html"><span>01</span>Court rulings<small>Daily feed from EUR-Lex</small></a>
-    <a href="${root}pending/index.html"><span>02</span>Pending cases<small>Applications awaiting judgment</small></a>
-    <a href="${root}rules/index.html"><span>03</span>Rules &amp; updates<small>Ombudsman, Commission, staff rules</small></a>
-    <a href="${root}decisions/index.html"><span>04</span>Selected records<small>Editorial selection</small></a>
-    <a href="${root}discharge/index.html"><span>05</span>Budget discharge<small>Parliament’s scrutiny cycle</small></a>
+    ${mobileNav}
     <p class="mobile-menu__label">Operations</p>
     <a href="${root}monitoring/index.html"><span>06</span>Monitoring<small>Source checks and schedule</small></a>
     <a class="mobile-menu__cta" href="${root}cases/index.html">Find a ruling ${icon("arrow")}</a>
@@ -134,10 +142,11 @@ function footer(root) {
         <li><a href="${root}topics/index.html">Research topics</a></li>
         <li><a href="${root}cases/index.html">Court rulings</a></li>
         <li><a href="${root}case-insights/index.html">Court charts</a></li>
-        <li><a href="${root}pending/index.html">Pending cases</a></li>
+        <li class="colophon__child"><a href="${root}pending/index.html">Pending cases</a></li>
         <li><a href="${root}rules/index.html">Rules &amp; updates</a></li>
         <li><a href="${root}decisions/index.html">Selected records</a></li>
-        <li><a href="${root}discharge/index.html">Budget discharge</a></li>
+        <li class="colophon__child"><a href="${root}discharge/index.html">Budget discharge</a></li>
+        <li><a href="${root}belgian-law/index.html">Belgian Law</a></li>
       </ul>
     </nav>
     <nav class="colophon__nav" aria-labelledby="footer-operations">
@@ -241,7 +250,7 @@ function pageHero({
     ${crumbs(root, breadcrumb.length ? breadcrumb : [{ label: "Home", href: "index.html" }])}
     <div class="page-hero__grid">
       <div class="page-hero__copy">
-        <p class="section-index"><span>${esc(index)}</span> ${esc(kicker)}</p>
+        ${kicker ? `<p class="section-index"><span>${esc(index)}</span> ${esc(kicker)}</p>` : ""}
         <h1>${title}</h1>
       </div>
       <div class="page-hero__aside">
@@ -433,7 +442,7 @@ function casesPage() {
     stats,
     bgword: "CASE LAW",
     breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Court rulings" }],
-    aside: `<a class="text-link" href="${root}case-insights/index.html">View charts for the collection ${icon("arrow")}</a>`
+    aside: `<div class="research-more"><a class="text-link" href="${root}pending/index.html">Pending cases ${icon("arrow")}</a><a class="text-link" href="${root}case-insights/index.html">Court charts ${icon("arrow")}</a></div>`
   })}
 
   <section class="wrap page-section cases-index" aria-labelledby="cases-list-title">
@@ -988,7 +997,8 @@ function decisionsPage() {
       { label: "Curation", value: "Hand-picked" }
     ],
     bgword: "SELECTED",
-    breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Selected records" }]
+    breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Selected records" }],
+    aside: `<a class="text-link" href="${root}discharge/index.html">Budget discharge ${icon("arrow")}</a>`
   })}
 
   <section class="wrap page-section decisions-page" aria-labelledby="decisions-title">
@@ -1191,6 +1201,7 @@ function monitoringPage() {
   const root = "../";
   const data = monitoringView();
   const partials = data.sources.filter((source) => source.status === "Partial").length;
+  const failures = data.sources.filter((source) => source.status === "Failed").length;
   const stats = [
     { label: "Discovered", value: data.totals.discovered },
     { label: "New", value: data.totals.new },
@@ -1237,13 +1248,14 @@ function monitoringPage() {
     <div class="monitor-console">
       <div class="monitor-console__top">
         <span>EU JUST / monitor</span>
-        <span class="monitor-console__status">${icon("pulse")} ${data.sources.length} feeds${partials ? ` &middot; ${partials} partial` : " &middot; all clear"}</span>
+        <span class="monitor-console__status">${icon("pulse")} ${data.sources.length} feeds${failures ? ` &middot; ${failures} failed` : ""}${partials ? ` &middot; ${partials} partial` : ""}${failures || partials ? "" : " &middot; all clear"}</span>
       </div>
       <div class="monitor-console__body">
         <div class="monitor-stats">
           ${stats.map((stat) => `<div class="monitor-stat"><span>${esc(stat.label)}</span><strong data-count="${stat.value}">${stat.value}</strong><small>latest per source</small></div>`).join("")}
         </div>
         <div class="monitor-sources">${sourceCards}</div>
+        <p class="monitor-note"><a href="${root}belgian-law/index.html#belgian-new-laws">Belgian Official Gazette index coverage and updates</a></p>
         <p class="monitor-note" id="monitor-note">${icon("terminal")} ${data.live ? `Scheduled check ${esc(data.schedule.time)} ${esc(data.schedule.timezone)} &middot; recorded by daily-check.mjs` : "Static replay. No live worker is attached to this edition."}</p>
       </div>
     </div>
@@ -1312,6 +1324,63 @@ function monitoringPage() {
   });
 }
 
+function belgianLawPage() {
+  const root = "../";
+  const data = JSON.parse(fs.readFileSync(BELGIAN_DATA_FILE, "utf8"));
+  const lastAttempt = lastRunLog.runs?.find((run) => run.sources?.some((source) => source.key === BELGIAN_SOURCE.key));
+  const source = lastAttempt?.sources.find((entry) => entry.key === BELGIAN_SOURCE.key);
+  const records = data.records.map((entry) => `<article class="paper-panel belgian-law__record">
+    <p><time datetime="${attr(entry.publicationDate)}">${esc(entry.publicationDate)}</time> · ${esc(entry.type)} · NUMAC ${esc(entry.numac)}</p>
+    <h3><a href="${attr(entry.url)}">${esc(entry.title)} ${icon("arrow-ne")}</a></h3>
+    ${tagList(entry.topics, root)}
+  </article>`).join("");
+
+  const body = `${pageHero({
+    root,
+    title: `Belgian <span class="marker">Law.</span>`,
+    lede: "Follow Belgian legislation on staff wellbeing, psychosocial risks, workplace harassment and sexual misconduct.",
+    breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Belgian Law" }],
+    aside: `<a class="text-link" href="${root}monitoring/index.html">Source monitoring ${icon("arrow")}</a>`
+  })}
+
+  <section class="wrap page-section belgian-law" aria-labelledby="belgian-framework">
+    <h2 class="section-title" id="belgian-framework">Belgian legal framework</h2>
+    <div class="belgian-law__framework">
+      <article class="paper-panel">
+        <h3>Harassment and sexual misconduct under the Criminal Code</h3>
+        <p>Start with the new Belgian Criminal Code for criminal offences and the Justice Ministry’s reform overview for background. Check the article and commencement provisions that apply to the date of the conduct.</p>
+        <a class="text-link" href="https://www.ejustice.just.fgov.be/eli/loi/2024/02/29/2024A02052/justel">Criminal Code on Justel ${icon("arrow-ne")}</a>
+        <a class="text-link" href="https://justice.belgium.be/fr/themes/securite_et_criminalite/reforme_du_code_penal">Justice Ministry reform overview ${icon("arrow-ne")}</a>
+      </article>
+      <article class="paper-panel">
+        <h3>Staff wellbeing and psychosocial risks at work</h3>
+        <p>The Federal Public Service Employment points to the Act of 4 August 1996 and the Code on Wellbeing at Work. Its psychosocial risks guidance covers prevention, workplace violence, bullying and sexual harassment.</p>
+        <a class="text-link" href="https://emploi.belgique.be/fr/themes/bien-etre-au-travail">Act and Code on wellbeing at work ${icon("arrow-ne")}</a>
+        <a class="text-link" href="https://emploi.belgique.be/fr/themes/bien-etre-au-travail/risques-psychosociaux-au-travail">Psychosocial risks guidance ${icon("arrow-ne")}</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap page-section belgian-law" aria-labelledby="belgian-new-laws">
+    <h2 class="section-title" id="belgian-new-laws">New laws and regulations</h2>
+    <p>Each daily check scans the previous 14 calendar days available in Etaamb’s index of the Belgian Official Gazette. Matches come from keywords in titles. The official text determines scope and when a measure applies.</p>
+    <div class="coverage-note">
+      ${data.checkedOn ? `<p>Last successful check <time datetime="${attr(data.checkedOn)}">${esc(data.checkedOn)}</time>. Index covers editions through <time datetime="${attr(data.through)}">${esc(data.through)}</time>.</p>` : "<p>The first scheduled check is pending.</p>"}
+      ${source?.status === "Failed" ? `<p>The latest scheduled check failed on ${esc(lastAttempt.day)}. Any result below comes from an earlier successful check.</p>` : ""}
+      <p><a href="https://etaamb.openjustice.be/fr/">Etaamb discovery index</a> · <a href="https://www.ejustice.just.fgov.be/cgi/welcome.pl">Belgian Official Gazette</a> · <a href="${root}monitoring/index.html">Daily run history</a></p>
+    </div>
+    <div class="belgian-law__updates">
+      ${records || (data.checkedOn ? "<p>No matching titles have been collected yet.</p>" : "")}
+    </div>
+  </section>`;
+
+  return shell({
+    root, title: "Belgian Law — EU JUST", active: "belgian-law", page: "belgian-law",
+    description: "Belgian legislation on wellbeing at work, harassment, psychosocial risks and sexual misconduct, with daily Gazette checks and official source links.",
+    body,
+  }).replace(/^[ \t]+$/gm, "");
+}
+
 /* ============================================================
    OUTPUT
    ============================================================ */
@@ -1362,6 +1431,7 @@ function renderHome() {
     <a class="ruling-card__source" href="${attr(entry.source)}">Official source ${icon("arrow-ne")}</a>
   </article>`).join("\n          ");
   const home = fs.readFileSync("index.html", "utf8")
+    .replace(/<header class="masthead">[\s\S]*?<\/header>/, () => header("", ""))
     .replace(/<!-- archive-preview:start -->[\s\S]*?<!-- archive-preview:end -->/, () => `<!-- archive-preview:start -->\n            ${chart}\n            <!-- archive-preview:end -->`)
     .replace(/<!-- latest-rulings:start -->[\s\S]*?<!-- latest-rulings:end -->/, () => `<!-- latest-rulings:start -->\n          ${cards || "<p>No court rulings are on record yet.</p>"}\n          <!-- latest-rulings:end -->`)
     .replace(/(Feed checked <time datetime=")[^"]+(">)[^<]+/, `$1${feedCheckedISO}$2${feedCheckedShort}`)
@@ -1381,6 +1451,7 @@ writePage("rules/index.html", rulesPage());
 writePage("decisions/index.html", decisionsPage());
 writePage("discharge/index.html", dischargePage());
 writePage("monitoring/index.html", monitoringPage());
+writePage("belgian-law/index.html", belgianLawPage());
 writePage("privacy/index.html", shell({
   root: "../", title: "Privacy policy — EU JUST", active: "privacy", page: "privacy",
   description: "How EU JUST handles personal data on EU JUST, including public records, cookies, hosting and external services.",
@@ -1395,6 +1466,7 @@ const sitemapUrls = [
   "rules/",
   "decisions/",
   "discharge/",
+  "belgian-law/",
   "topics/",
   "monitoring/",
   "privacy/",

@@ -19,7 +19,7 @@
 
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
-  const opsMenu = document.querySelector(".ops-menu");
+  const menus = [...document.querySelectorAll(".masthead .ops-menu")];
   let menuOpen = false;
 
   function closeMenu() {
@@ -51,12 +51,17 @@
   }
 
   document.addEventListener("click", (event) => {
-    if (opsMenu && opsMenu.open && !opsMenu.contains(event.target)) opsMenu.open = false;
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (opsMenu) opsMenu.open = false;
+    for (const menu of menus) {
+      if (menu.open && menu.contains(document.activeElement)) menu.querySelector("summary").focus();
+      menu.open = false;
+    }
     if (menuOpen) {
       closeMenu();
       menuToggle?.focus();
@@ -254,52 +259,6 @@
       el.addEventListener("pointerleave", () => {
         gsap.to(el, { rotationY: 0, rotationX: 0, duration: .55, ease: "power2.out", overwrite: "auto" });
       });
-    });
-  }
-
-  function initCursor() {
-    if (!motion || !finePointer) return;
-    const cursor = document.querySelector(".cursor");
-    if (!cursor) return;
-    const dot = cursor.querySelector(".cursor__dot");
-    const ring = cursor.querySelector(".cursor__ring");
-    const label = cursor.querySelector(".cursor__label");
-    if (!dot || !ring) return;
-
-    body.classList.add("has-cursor");
-    gsap.set([dot, ring, label], { xPercent: -50, yPercent: -50, opacity: 0 });
-    const dotX = gsap.quickTo(dot, "x", { duration: .07 });
-    const dotY = gsap.quickTo(dot, "y", { duration: .07 });
-    const ringX = gsap.quickTo(ring, "x", { duration: .28 });
-    const ringY = gsap.quickTo(ring, "y", { duration: .28 });
-    const labelX = label ? gsap.quickTo(label, "x", { duration: .28 }) : null;
-    const labelY = label ? gsap.quickTo(label, "y", { duration: .28 }) : null;
-    let shown = false;
-
-    window.addEventListener("pointermove", (event) => {
-      if (!shown) {
-        shown = true;
-        gsap.to([dot, ring], { opacity: 1, duration: .2 });
-      }
-      dotX(event.clientX);
-      dotY(event.clientY);
-      ringX(event.clientX);
-      ringY(event.clientY);
-      if (labelX && labelY) {
-        labelX(event.clientX + 22);
-        labelY(event.clientY + 18);
-      }
-    });
-    document.addEventListener("pointerleave", () => {
-      shown = false;
-      gsap.to([dot, ring, label], { opacity: 0, duration: .2 });
-    });
-    document.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("pointerenter", () => {
-        cursor.classList.add("is-link");
-        if (label) label.textContent = el.getAttribute("target") === "_blank" ? "Source" : "Open";
-      });
-      el.addEventListener("pointerleave", () => cursor.classList.remove("is-link"));
     });
   }
 
@@ -655,7 +614,6 @@
   initCounters();
   initMagnetic();
   initTilt();
-  initCursor();
   initCases();
   initPendingCases();
   initRules();

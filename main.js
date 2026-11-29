@@ -43,7 +43,10 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        document.querySelectorAll(".masthead details[open]").forEach((details) => (details.open = false));
+        document.querySelectorAll(".masthead details[open]").forEach((details) => {
+          if (details.contains(document.activeElement)) details.querySelector("summary").focus();
+          details.open = false;
+        });
         if (menuOpen) {
           closeMenu();
           menuToggle.focus();
@@ -99,25 +102,70 @@
   const controls = document.querySelector(".latest__controls");
 
   if (viewport && controls) {
-    const buttons = [...controls.querySelectorAll("button")];
-    const updateRail = () => {
-      const max = viewport.scrollWidth - viewport.clientWidth;
+    const buttons = [...controls.querySelectorAll("[data-rail-step]")];
+    const toggle = controls.querySelector(".rail-toggle");
+    const [first, second] = viewport.querySelectorAll(".ruling-card");
+    const section = controls.closest("section");
+    let timer;
+    let visible = false;
+    let paused = false;
+    let hovered = false;
+
+    const maxScroll = () => viewport.scrollWidth - viewport.clientWidth;
+    const move = (direction) => {
+      if (!second) return;
+      viewport.scrollBy({
+        left: direction * (second.offsetLeft - first.offsetLeft),
+        behavior: motion.matches ? "instant" : "smooth"
+      });
+    };
+
+    function schedule() {
+      clearTimeout(timer);
+      const focused = section.contains(document.activeElement) && document.activeElement !== toggle;
+      if (!visible || document.hidden || paused || hovered || focused || motion.matches || maxScroll() <= 1) return;
+      timer = setTimeout(() => {
+        if (viewport.scrollLeft >= maxScroll() - 1) viewport.scrollTo({ left: 0, behavior: "instant" });
+        else move(1);
+        schedule();
+      }, 5000);
+    }
+
+    function updateRail() {
+      const max = maxScroll();
       buttons[0].disabled = viewport.scrollLeft <= 1;
       buttons[1].disabled = viewport.scrollLeft >= max - 1;
-    };
-    for (const button of buttons) {
-      button.addEventListener("click", () => {
-        const [first, second] = viewport.querySelectorAll(".ruling-card");
-        if (!second) return;
-        viewport.scrollBy({
-          left: Number(button.dataset.railStep) * (second.offsetLeft - first.offsetLeft),
-          behavior: motion.matches ? "instant" : "smooth"
-        });
-      });
+      toggle.hidden = motion.matches || max <= 1;
+      schedule();
     }
-    controls.hidden = false;
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => move(Number(button.dataset.railStep)));
+    }
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.textContent = paused ? "Play carousel" : "Pause carousel";
+      schedule();
+    });
+    viewport.addEventListener("pointerenter", (event) => {
+      hovered = event.pointerType !== "touch";
+      schedule();
+    });
+    viewport.addEventListener("pointerleave", () => {
+      hovered = false;
+      schedule();
+    });
+    section.addEventListener("focusin", schedule);
+    section.addEventListener("focusout", () => queueMicrotask(schedule));
     viewport.addEventListener("scroll", updateRail, { passive: true });
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", updateRail);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      schedule();
+    }, { threshold: .25 }).observe(viewport);
     new ResizeObserver(updateRail).observe(viewport);
+    controls.hidden = false;
     updateRail();
   }
 })();

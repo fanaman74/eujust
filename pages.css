@@ -425,10 +425,8 @@ a.tag:hover { color: var(--paper); background: var(--ink); }
 .case-index-card:hover {
   transform: translateY(-4px) rotate(-.25deg);
   box-shadow: 8px 9px 0 var(--ink);
-  background: #fff9ed;
 }
 .case-index-card--accent { background: var(--blue); }
-.case-index-card--accent:hover { background: #33ddff; }
 .case-index-card__top {
   display: flex;
   align-items: baseline;
@@ -530,6 +528,21 @@ a.tag:hover { color: var(--paper); background: var(--ink); }
 .case-index-card:hover .case-index-card__open .icon { transform: translateX(3px); }
 .case-index-card--accent .case-index-card__foot { color: rgba(23, 20, 18, .6); }
 .case-index-card--accent .case-index-card__open { color: var(--ink); }
+.case-index-card:is(:hover, :focus-within) {
+  background: var(--crimson-ink);
+  color: white;
+}
+.case-index-card:is(:hover, :focus-within) :is(time, [class^="case-index-card__"], .case-index-card__representative strong) {
+  color: inherit;
+}
+.case-index-card:is(:hover, :focus-within) .case-index-card__top { border-color: rgb(255 255 255 / 55%); }
+.case-index-card:is(:hover, :focus-within) h2 a { text-decoration-color: currentColor; }
+.case-index-card:is(:hover, :focus-within) a:focus-visible { outline-color: white; }
+.case-index-card:is(:hover, :focus-within) .tag {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
 .case-index-card.is-hidden { display: none; }
 
 .load-row {
@@ -1882,3 +1895,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .field label,
 .case-filter__bar,
 .breadcrumbs ol { font-size: .72rem; }
+
+.belgian-law__framework {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.belgian-law h3 { font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.belgian-law p { max-width: 68ch; margin-block: .75rem; }
+.belgian-law__framework .text-link { display: flex; margin-top: .6rem; }
+.belgian-law .coverage-note { margin-block: 1.5rem; }
+.belgian-law__updates { display: grid; gap: 1rem; }
+.belgian-law__record > p { font: .78rem/1.4 var(--mono); }
+.belgian-law__record .tag-list { margin-top: .75rem; }

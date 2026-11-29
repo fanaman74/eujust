@@ -52,7 +52,22 @@
     <span class="brand__mark"><svg class="brand__symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 7h6L6 7ZM18 7l-3 7h6l-3-7Z"/></svg><span class="brand__just">EU JUST</span></span>
     <span class="brand__sub">Workplace rights<br>traced to source</span>
   </a>
-    <nav class="primary-nav" aria-label="Primary"><a href="../cases/index.html"><span>01</span>Court rulings</a><a href="../pending/index.html"><span>02</span>Pending cases</a><a href="../rules/index.html"><span>03</span>Rules & updates</a><a href="../decisions/index.html"><span>04</span>Selected records</a><a href="../discharge/index.html"><span>05</span>Budget discharge</a></nav>
+    <nav class="primary-nav" aria-label="Primary"><details class="ops-menu nav-group">
+      <summary>Court rulings <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="ops-menu__panel">
+        <a href="../cases/index.html">Court rulings</a>
+        <a href="../pending/index.html">Pending cases</a>
+      </div>
+    </details>
+<a href="../rules/index.html">Rules &amp; updates</a>
+<details class="ops-menu nav-group">
+      <summary>Selected records <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="ops-menu__panel">
+        <a href="../decisions/index.html">Selected records</a>
+        <a href="../discharge/index.html">Budget discharge</a>
+      </div>
+    </details>
+<a href="../belgian-law/index.html">Belgian Law</a></nav>
     <div class="masthead__tools">
       <p class="masthead__check"><span class="live-dot"></span>Feed checked <time datetime="2026-11-28">28.11.26</time></p>
       <details class="ops-menu is-active">
@@ -71,11 +86,22 @@
 
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" aria-hidden="true">
     <p class="mobile-menu__label">Research file</p>
-    <a href="../cases/index.html"><span>01</span>Court rulings<small>Daily feed from EUR-Lex</small></a>
-    <a href="../pending/index.html"><span>02</span>Pending cases<small>Applications awaiting judgment</small></a>
-    <a href="../rules/index.html"><span>03</span>Rules &amp; updates<small>Ombudsman, Commission, staff rules</small></a>
-    <a href="../decisions/index.html"><span>04</span>Selected records<small>Editorial selection</small></a>
-    <a href="../discharge/index.html"><span>05</span>Budget discharge<small>Parliament’s scrutiny cycle</small></a>
+    <details class="mobile-nav-group">
+      <summary>Court rulings <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="mobile-nav-group__links">
+        <a href="../cases/index.html">Court rulings</a>
+        <a href="../pending/index.html">Pending cases</a>
+      </div>
+    </details>
+<a href="../rules/index.html">Rules &amp; updates</a>
+<details class="mobile-nav-group">
+      <summary>Selected records <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+      <div class="mobile-nav-group__links">
+        <a href="../decisions/index.html">Selected records</a>
+        <a href="../discharge/index.html">Budget discharge</a>
+      </div>
+    </details>
+<a href="../belgian-law/index.html">Belgian Law</a>
     <p class="mobile-menu__label">Operations</p>
     <a href="../monitoring/index.html"><span>06</span>Monitoring<small>Source checks and schedule</small></a>
     <a class="mobile-menu__cta" href="../cases/index.html">Find a ruling <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
@@ -125,6 +151,7 @@
       <dl><div><dt>Discovered</dt><dd>11</dd></div><div><dt>New</dt><dd>10</dd></div><div><dt>Failed</dt><dd>0</dd></div></dl>
       
     </article></div>
+        <p class="monitor-note"><a href="../belgian-law/index.html#belgian-new-laws">Belgian Official Gazette index coverage and updates</a></p>
         <p class="monitor-note" id="monitor-note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg> Scheduled check 06:30 Europe/Brussels &middot; recorded by daily-check.mjs</p>
       </div>
     </div>
@@ -566,10 +593,11 @@
         <li><a href="../topics/index.html">Research topics</a></li>
         <li><a href="../cases/index.html">Court rulings</a></li>
         <li><a href="../case-insights/index.html">Court charts</a></li>
-        <li><a href="../pending/index.html">Pending cases</a></li>
+        <li class="colophon__child"><a href="../pending/index.html">Pending cases</a></li>
         <li><a href="../rules/index.html">Rules &amp; updates</a></li>
         <li><a href="../decisions/index.html">Selected records</a></li>
-        <li><a href="../discharge/index.html">Budget discharge</a></li>
+        <li class="colophon__child"><a href="../discharge/index.html">Budget discharge</a></li>
+        <li><a href="../belgian-law/index.html">Belgian Law</a></li>
       </ul>
     </nav>
     <nav class="colophon__nav" aria-labelledby="footer-operations">
