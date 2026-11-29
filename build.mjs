@@ -69,22 +69,9 @@ const navItems = [
 
 function brand(root) {
   return `<a class="brand" href="${root}index.html" aria-label="EU JUST — home">
-    <span class="brand__mark"><span class="brand__eu">EU</span><span class="brand__just">JUST</span></span>
+    <span class="brand__mark"><svg class="brand__symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 7h6L6 7ZM18 7l-3 7h6l-3-7Z"/></svg><span class="brand__just">EU JUST</span></span>
     <span class="brand__sub">Workplace rights<br>traced to source</span>
   </a>`;
-}
-
-function ticker() {
-  const items = [
-    "Official source or it didn’t happen",
-    `${caseCount} court rulings on record`,
-    "4 official feeds monitored",
-    `Court feed checked ${feedCheckedLabel}`,
-    "Research support — not legal advice",
-    "Keyword-matched / bounded window"
-  ];
-  const line = items.map((item) => `<span>${item}</span><i>✳</i>`).join("");
-  return `<div class="ticker" aria-hidden="true"><div class="ticker__track">${line}${line}</div></div>`;
 }
 
 function header(root, active) {
@@ -136,7 +123,7 @@ function footer(root) {
   <div class="wrap colophon__inner">
     <div class="colophon__brand">
       <a class="brand brand--footer" href="${root}index.html" aria-label="EU JUST — back to home">
-        <span class="brand__mark"><span class="brand__eu">EU</span><span class="brand__just">JUST</span></span>
+        <span class="brand__mark"><svg class="brand__symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 7h6L6 7ZM18 7l-3 7h6l-3-7Z"/></svg><span class="brand__just">EU JUST</span></span>
       </a>
       <p>European workplace law, institutional rules and accountability records linked to official sources. Research support only, not legal advice.</p>
       <a class="text-link text-link--light" href="${root}index.html">Back to home ${icon("arrow")}</a>
@@ -199,12 +186,10 @@ function shell({ root, title, description, active, body, bodyClass = "", page = 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F4E8">
+  <meta name="theme-color" content="#f0ead6">
   <title>${esc(title)}</title>
   <meta name="description" content="${attr(description)}">
 ${page === "privacy" ? `  <link rel="stylesheet" href="${root}privacy.css">\n` : ""}  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${root}assets/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/fonts/fonts.css">
   <link rel="stylesheet" href="${root}assets/vendor/cookieconsent.css">
   <link rel="stylesheet" href="${root}styles.css">
@@ -222,7 +207,6 @@ ${page === "privacy" ? `  <link rel="stylesheet" href="${root}privacy.css">\n` :
     <span class="cursor__ring"></span>
     <span class="cursor__label">OPEN</span>
   </div>
-  ${ticker()}
   ${header(root, active)}
   <main id="main" tabindex="-1">
     ${body}
@@ -1352,6 +1336,41 @@ fs.writeFileSync(
   })};\n`
 );
 
+function renderHome() {
+  const recent = [...cases].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 5);
+  const topicCounts = topics.map((topic) => [topic, topic.cases.length]);
+  const peakCount = Math.max(1, ...topicCounts.map(([, count]) => count));
+  const topicBars = topicCounts.map(([topic, count]) => `<li>
+    <a href="topics/${attr(topic.slug)}/index.html">${esc(topic.name)}</a><strong>${count}</strong>
+    <span class="archive-preview__bar" aria-hidden="true"><span style="width:${(count / peakCount * 100).toFixed(1)}%"></span></span>
+  </li>`).join("");
+  const chart = `<div class="archive-preview__heading">
+    <h2>Court ruling archive</h2>
+    <a href="case-insights/index.html" aria-label="Open court charts">${icon("arrow-ne")}</a>
+  </div>
+  <div class="archive-preview__stats">
+    <div><strong>${caseCount}</strong><span>Rulings on record</span></div>
+    <div><time datetime="${attr(feedCheckedISO)}">${esc(feedCheckedLabel)}</time><span>Last source check</span></div>
+  </div>
+  <h3>Rulings by matched topic</h3>
+  <ul class="archive-preview__chart">${topicBars}</ul>`;
+  const cards = recent.map((entry) => `<article class="ruling-card">
+    <div class="ruling-card__meta"><span>${esc(entry.caseNo)}</span><time datetime="${attr(entry.dateISO)}">${esc(entry.dateLabel)}</time></div>
+    <h3><a href="cases/${attr(entry.id)}/index.html">${esc(entry.title)}</a></h3>
+    <p>${esc(entry.court)}</p>
+    ${tagList(entry.tags, "", { className: "ruling-card__topics" })}
+    <a class="ruling-card__source" href="${attr(entry.source)}">Official source ${icon("arrow-ne")}</a>
+  </article>`).join("\n          ");
+  const home = fs.readFileSync("index.html", "utf8")
+    .replace(/<!-- archive-preview:start -->[\s\S]*?<!-- archive-preview:end -->/, () => `<!-- archive-preview:start -->\n            ${chart}\n            <!-- archive-preview:end -->`)
+    .replace(/<!-- latest-rulings:start -->[\s\S]*?<!-- latest-rulings:end -->/, () => `<!-- latest-rulings:start -->\n          ${cards || "<p>No court rulings are on record yet.</p>"}\n          <!-- latest-rulings:end -->`)
+    .replace(/(Feed checked <time datetime=")[^"]+(">)[^<]+/, `$1${feedCheckedISO}$2${feedCheckedShort}`)
+    .replace(/(<p class="colophon__status"><span class="live-dot"><\/span>Feed checked )[^<]+/, `$1${feedCheckedLabel}`);
+
+  fs.writeFileSync("index.html", home);
+}
+
+renderHome();
 writePage("cases/index.html", casesPage());
 writePage("case-insights/index.html", caseInsightsPage());
 writePage("pending/index.html", pendingPage());
