@@ -1,17 +1,15 @@
 ---
 name: EU JUST
-description: A source-first legal research site with an acid neo-brutalist visual system.
+description: A source-first legal research site styled as a distressed print collage.
 platform: web
 ---
 
 # EU JUST design system
 
-Use paper `#F8F4E8`, ink `#09090B`, and acid yellow-green `#D2E823`. Dela Gothic One gives display headings and the wordmark their weight. Space Grotesk carries body text and controls. IBM Plex Mono is used for case identifiers, dates, and source metadata. Fonts are self-hosted.
+Use aged paper `#F0EAD6`, charcoal `#1A1A1A`, crimson `#DC143C`, and restrained gold `#C5A945`. Darker crimson provides contrast for small controls. Oswald carries headlines, Permanent Marker is used for the cover annotation, and IBM Plex Mono marks references, captions and dates.
 
-The shared sticky navigation sits in an inset paper frame. Buttons, cards, and archive controls use two-pixel ink borders, with hard offset shadows for elevation. Accent color marks actions and highlights. The footer uses an ink surface with paper text.
+The homepage opens with a photocopy-style treatment of the credited Court of Justice photograph, offset type, torn backing, and a stepped source strip. Print textures sit behind interface text. Below the cover, the archive charts and latest rulings are generated from the same data as the research pages.
 
-The homepage pairs a large headline with a credited photograph of the Court of Justice and an overlapping featured ruling. The research links form an asymmetrical grid. The latest-rulings rail uses real case numbers, dates, courts, topics, and official source links. On narrow screens the hero stacks, and the rail supports touch, keyboard, and arrow buttons.
+The ticker and the cover’s offset layers move in steps. The pause control stops the collage motion and the source strip. Reduced motion keeps the collage static. Keep focus, menus, data labels, and case text clear and stable.
 
-Motion includes the highlights marquee, the floating featured record, a brief headline glitch, and a pointer-following accent on mouse input. Reduced-motion mode presents static content. Focus stays visible, the native pointer stays available, and the marquee can be paused.
-
-The official document is the authority. Retain case data, keyword-match context, bounded-coverage language, access to search and monitoring, and attribution for published assets.
+Official documents remain the authority. Preserve case references, source links, keyword-match context, and the existing monitoring and freshness behavior.
