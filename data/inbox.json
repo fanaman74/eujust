@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28",
-  "windowStart": "2026-10-14",
-  "count": 10,
+  "generatedAt": "2026-11-29",
+  "windowStart": "2026-10-15",
+  "count": 8,
   "items": [
     {
       "celex": "62025TJ0710",
@@ -66,22 +66,6 @@
       "kind": "Judgment",
       "dateISO": "2026-11-04",
       "url": "https://eur-lex.europa.eu/legal-content/EN/CASE/?uri=CELEX:62025TJ0275"
-    },
-    {
-      "celex": "62024TJ0537",
-      "caseNo": "T-537/24",
-      "court": "General Court",
-      "kind": "Judgment",
-      "dateISO": "2026-10-14",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/CASE/?uri=CELEX:62024TJ0537"
-    },
-    {
-      "celex": "62025TJ0506",
-      "caseNo": "T-506/25",
-      "court": "General Court",
-      "kind": "Judgment",
-      "dateISO": "2026-10-14",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/CASE/?uri=CELEX:62025TJ0506"
     }
   ]
 }
