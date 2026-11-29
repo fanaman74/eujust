@@ -1,7 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { assembleStaticSite } from './scripts/static-output.mjs';
 import { BELGIAN_DATA_FILE, BELGIAN_SOURCE } from './belgian-laws.mjs';
+
+// The server caches assets, so use a new URL whenever their content changes.
+const versionedAssets = new Map(["styles.css", "pages.css", "pages.js", "main.js"].map((file) => {
+  const hash = createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 12);
+  return [file, `${file}?v=${hash}`];
+}));
+const assetUrl = (file) => versionedAssets.get(file);
 
 const site = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
 const cases = site.cases;
@@ -201,8 +209,8 @@ function shell({ root, title, description, active, body, bodyClass = "", page = 
 ${page === "privacy" ? `  <link rel="stylesheet" href="${root}privacy.css">\n` : ""}  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}assets/fonts/fonts.css">
   <link rel="stylesheet" href="${root}assets/vendor/cookieconsent.css">
-  <link rel="stylesheet" href="${root}styles.css">
-  <link rel="stylesheet" href="${root}pages.css">
+  <link rel="stylesheet" href="${root}${assetUrl("styles.css")}">
+  <link rel="stylesheet" href="${root}${assetUrl("pages.css")}">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-shell ${bodyClass}" data-page="${attr(page || active)}">
@@ -225,7 +233,7 @@ ${page === "privacy" ? `  <link rel="stylesheet" href="${root}privacy.css">\n` :
   <script src="${root}cookie-consent.js"></script>
   <script src="${root}assets/vendor/gsap.min.js"></script>
   <script src="${root}assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="${root}pages.js"></script>
+  <script src="${root}${assetUrl("pages.js")}"></script>
   <script src="${root}freshness.js"></script>
   <script src="${root}freshness-banner.js"></script>
 </body>
@@ -1431,6 +1439,8 @@ function renderHome() {
     <a class="ruling-card__source" href="${attr(entry.source)}">Official source ${icon("arrow-ne")}</a>
   </article>`).join("\n          ");
   const home = fs.readFileSync("index.html", "utf8")
+    .replace(/(href|src)="(styles\.css|main\.js)(?:\?v=[a-f0-9]+)?"/g,
+      (_, attribute, file) => `${attribute}="${assetUrl(file)}"`)
     .replace(/<header class="masthead">[\s\S]*?<\/header>/, () => header("", ""))
     .replace(/<!-- archive-preview:start -->[\s\S]*?<!-- archive-preview:end -->/, () => `<!-- archive-preview:start -->\n            ${chart}\n            <!-- archive-preview:end -->`)
     .replace(/<!-- latest-rulings:start -->[\s\S]*?<!-- latest-rulings:end -->/, () => `<!-- latest-rulings:start -->\n          ${cards || "<p>No court rulings are on record yet.</p>"}\n          <!-- latest-rulings:end -->`)
