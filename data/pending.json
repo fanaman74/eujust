@@ -1,8 +1,36 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-02",
   "source": "EUR-Lex / Cellar SPARQL — OJ C notices of actions brought (CELEX …TN…)",
-  "count": 191,
+  "count": 194,
   "cases": [
+    {
+      "id": "62026TN0692",
+      "celex": "62026TN0692",
+      "caseNo": "T-692/26",
+      "court": "General Court",
+      "filedISO": "2026-10-16",
+      "ojISO": "2026-11-30",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0692",
+      "defendant": "European External Action Service"
+    },
+    {
+      "id": "62025TN0899",
+      "celex": "62025TN0899",
+      "caseNo": "T-899/25",
+      "court": "General Court",
+      "filedISO": "2026-10-09",
+      "ojISO": "2026-11-30",
+      "topics": [
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0899",
+      "lawyers": "P.Sklavou",
+      "defendant": "European Commission"
+    },
     {
       "id": "62026TN0653",
       "celex": "62026TN0653",
@@ -30,6 +58,20 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0658",
       "lawyers": "M.Campa, M.Moretto and V.Villante",
       "defendant": "Council of the European Union"
+    },
+    {
+      "id": "62026TN0636",
+      "celex": "62026TN0636",
+      "caseNo": "T-636/26",
+      "court": "General Court",
+      "filedISO": "2026-09-28",
+      "ojISO": "2026-11-30",
+      "topics": [
+        "European official"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0636",
+      "lawyers": "L.Levi and C.Laurent",
+      "defendant": "European Investment Bank"
     },
     {
       "id": "62026TN0607",
