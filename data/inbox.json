@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06",
-  "windowStart": "2026-10-22",
-  "count": 7,
+  "generatedAt": "2026-12-07",
+  "windowStart": "2026-10-23",
+  "count": 8,
   "items": [
     {
       "celex": "62025TJ0710",
@@ -26,6 +26,14 @@
       "kind": "Judgment",
       "dateISO": "2026-11-18",
       "url": "https://eur-lex.europa.eu/legal-content/EN/CASE/?uri=CELEX:62025TJ0385"
+    },
+    {
+      "celex": "62025TJ0418",
+      "caseNo": "T-418/25",
+      "court": "General Court",
+      "kind": "Judgment",
+      "dateISO": "2026-11-11",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/CASE/?uri=CELEX:62025TJ0418"
     },
     {
       "celex": "62025TO0560",

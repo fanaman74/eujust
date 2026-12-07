@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "source": "EUR-Lex / Cellar SPARQL — OJ C notices of actions brought (CELEX …TN…)",
-  "count": 184,
+  "count": 194,
   "cases": [
     {
       "id": "62026TN0692",
@@ -466,6 +466,19 @@
       "defendant": "European Commission"
     },
     {
+      "id": "62026TN0407",
+      "celex": "62026TN0407",
+      "caseNo": "T-407/26",
+      "court": "General Court",
+      "filedISO": "2026-06-05",
+      "ojISO": "2026-08-24",
+      "topics": [
+        "Maladministration"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0407",
+      "defendant": "Nemzeti Adó- és Vámhivatal Fellebbviteli Igazgatósága"
+    },
+    {
       "id": "62026TN0355",
       "celex": "62026TN0355",
       "caseNo": "T-355/26",
@@ -579,6 +592,20 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0315",
       "lawyers": "D. Rovetta, M. Campa, M. Moretto and V. Villante",
       "defendant": "Council of the European Union"
+    },
+    {
+      "id": "62026TN0312",
+      "celex": "62026TN0312",
+      "caseNo": "T-312/26",
+      "court": "General Court",
+      "filedISO": "2026-05-22",
+      "ojISO": "2026-07-20",
+      "topics": [
+        "Harassment at work"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0312",
+      "lawyers": "L.Levi",
+      "defendant": "European Commission"
     },
     {
       "id": "62026TN0310",
@@ -804,6 +831,21 @@
       "defendant": "European Border and Coast Guard Agency"
     },
     {
+      "id": "62026TN0249",
+      "celex": "62026TN0249",
+      "caseNo": "T-249/26",
+      "court": "General Court",
+      "filedISO": "2026-04-21",
+      "ojISO": "2026-06-29",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0249",
+      "lawyers": "N.de Montigny",
+      "defendant": "European External Action Service"
+    },
+    {
       "id": "62026TN0247",
       "celex": "62026TN0247",
       "caseNo": "T-247/26",
@@ -859,6 +901,20 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0211",
       "lawyers": "J. Jiménez-Laiglesia Oñate, A. Giraud, S. Troch and A. Escrigas Cañameras",
       "defendant": "European Commission"
+    },
+    {
+      "id": "62026TN0210",
+      "celex": "62026TN0210",
+      "caseNo": "T-210/26",
+      "court": "General Court",
+      "filedISO": "2026-03-31",
+      "ojISO": "2026-06-08",
+      "topics": [
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0210",
+      "lawyers": "L.Levi",
+      "defendant": "European Investment Bank"
     },
     {
       "id": "62026TN0205",
@@ -1302,6 +1358,21 @@
       "defendant": "European Central Bank"
     },
     {
+      "id": "62026TN0001",
+      "celex": "62026TN0001",
+      "caseNo": "T-1/26",
+      "court": "General Court",
+      "filedISO": "2026-01-02",
+      "ojISO": "2026-03-09",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0001",
+      "lawyers": "A and B",
+      "defendant": "European Public Prosecutor’s Office"
+    },
+    {
       "id": "62025TN0909",
       "celex": "62025TN0909",
       "caseNo": "T-909/25",
@@ -1680,6 +1751,21 @@
       "defendant": "European Commission"
     },
     {
+      "id": "62025TN0624",
+      "celex": "62025TN0624",
+      "caseNo": "T-624/25",
+      "court": "General Court",
+      "filedISO": "2025-09-15",
+      "ojISO": "2025-10-27",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0624",
+      "lawyers": "L.Levi and P.Baudoux",
+      "defendant": "European Investment Bank"
+    },
+    {
       "id": "62025TN0616",
       "celex": "62025TN0616",
       "caseNo": "T-616/25",
@@ -1748,6 +1834,20 @@
         "Staff regulations (EU)"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0604"
+    },
+    {
+      "id": "62025TN0592",
+      "celex": "62025TN0592",
+      "caseNo": "T-592/25",
+      "court": "General Court",
+      "filedISO": "2025-08-27",
+      "ojISO": "2025-10-20",
+      "topics": [
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0592",
+      "lawyers": "L.Levi",
+      "defendant": "European Investment Bank"
     },
     {
       "id": "62025TN0587",
@@ -1837,6 +1937,20 @@
       "defendant": "European Central Bank"
     },
     {
+      "id": "62025TN0526",
+      "celex": "62025TN0526",
+      "caseNo": "T-526/25",
+      "court": "General Court",
+      "filedISO": "2025-07-31",
+      "ojISO": "2025-09-15",
+      "topics": [
+        "Maladministration"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0526",
+      "lawyers": "R.Martens, P.Darras",
+      "defendant": "European Central Bank"
+    },
+    {
       "id": "62025TN0525",
       "celex": "62025TN0525",
       "caseNo": "T-525/25",
@@ -1895,6 +2009,21 @@
       "defendant": "European Commission"
     },
     {
+      "id": "62025TN0469",
+      "celex": "62025TN0469",
+      "caseNo": "T-469/25",
+      "court": "General Court",
+      "filedISO": "2025-07-16",
+      "ojISO": "2025-08-25",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0469",
+      "lawyers": "A.Samartzis",
+      "defendant": "European Border and Coast Guard Agency"
+    },
+    {
       "id": "62025TN0474",
       "celex": "62025TN0474",
       "caseNo": "T-474/25",
@@ -1920,6 +2049,20 @@
         "Staff regulations (EU)"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0443",
+      "lawyers": "M. Velardo",
+      "defendant": "European Union Agency for Law Enforcement Cooperation (Europol)"
+    },
+    {
+      "id": "62025TN0442",
+      "celex": "62025TN0442",
+      "caseNo": "T-442/25",
+      "court": "General Court",
+      "filedISO": "2025-07-07",
+      "ojISO": "2025-08-25",
+      "topics": [
+        "Staff regulations (EU)"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0442",
       "lawyers": "M. Velardo",
       "defendant": "European Union Agency for Law Enforcement Cooperation (Europol)"
     },
