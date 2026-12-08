@@ -1,11 +1,45 @@
 {
-  "updatedAt": "2026-12-07T17:26:47.368Z",
+  "updatedAt": "2026-12-08T17:01:57.443Z",
   "schedule": {
     "time": "06:30",
     "timezone": "Europe/Brussels",
     "cadence": "Daily"
   },
   "runs": [
+    {
+      "startedAt": "2026-12-08T17:01:57.443Z",
+      "day": "2026-12-08",
+      "durationMs": 15069,
+      "sources": [
+        {
+          "key": "eurlex-tn",
+          "name": "EUR-Lex / Cellar SPARQL — pending actions",
+          "status": "Success",
+          "discovered": 196,
+          "new": 2,
+          "failed": 0,
+          "note": "new: T-702/26, T-666/26"
+        },
+        {
+          "key": "eurlex-tj",
+          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
+          "status": "Success",
+          "discovered": 8,
+          "new": 8,
+          "failed": 0,
+          "note": "new: T-710/25, T-141/24, T-385/25, T-418/25 +4"
+        },
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — Etaamb publication index",
+          "status": "Failed",
+          "discovered": 0,
+          "new": 0,
+          "failed": 1,
+          "note": "Gazette calendar missing edition links for 2026-12"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-07T17:26:47.368Z",
       "day": "2026-12-07",

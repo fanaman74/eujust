@@ -1,8 +1,24 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "source": "EUR-Lex / Cellar SPARQL — OJ C notices of actions brought (CELEX …TN…)",
-  "count": 194,
+  "count": 196,
   "cases": [
+    {
+      "id": "62026TN0702",
+      "celex": "62026TN0702",
+      "caseNo": "T-702/26",
+      "court": "General Court",
+      "filedISO": "2026-10-21",
+      "ojISO": "2026-12-07",
+      "topics": [
+        "European official",
+        "Staff regulations (EU)",
+        "Maladministration"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0702",
+      "lawyers": "S. Makoumbou",
+      "defendant": "European Court of Auditors"
+    },
     {
       "id": "62026TN0692",
       "celex": "62026TN0692",
@@ -29,6 +45,20 @@
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0899",
       "lawyers": "P.Sklavou",
+      "defendant": "European Commission"
+    },
+    {
+      "id": "62026TN0666",
+      "celex": "62026TN0666",
+      "caseNo": "T-666/26",
+      "court": "General Court",
+      "filedISO": "2026-10-07",
+      "ojISO": "2026-12-07",
+      "topics": [
+        "Maladministration"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0666",
+      "lawyers": "T.Graf, lawyer, H.Mostyn and J.Holmes, Barristers-at-Law",
       "defendant": "European Commission"
     },
     {
