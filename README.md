@@ -31,6 +31,10 @@ The Belgian Law check scans 14 calendar days of the public Etaamb publication in
 
 `npm run harvest` refreshes the pending-case list. `node harvest-pending.mjs --enrich` also pulls parties and pleas from each notice text.
 
+## AI News
+
+AI News publishes European Parliament budget discharge texts for EU joint undertakings and AI-written trade union perspectives. The daily editorial agent uses the [review instructions](docs/ai-news-agent.md) and checks Parliament’s adopted-texts API with `node scripts/ai-news-sources.mjs`.
+
 ## Deployment
 
 Railway runs `npm run build` and then `npm start` (see `railway.json`). Nothing else is needed at runtime: no database, no secrets.

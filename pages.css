@@ -1222,6 +1222,14 @@ a.tag:hover { color: var(--paper); background: var(--ink); }
 .doc-list a { font-size: .9rem; line-height: 1.4; text-decoration: none; }
 .doc-list a:hover { text-decoration: underline; text-decoration-color: var(--blue); }
 .doc-list .icon { width: 12px; height: 12px; color: var(--blue-deep); }
+
+.ai-news-feed { display: grid; gap: 1.5rem; }
+.ai-news-article { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.ai-news-article h2 { margin: .4rem 0 1.25rem; }
+.ai-news-article h3 { margin: 1.2rem 0 .4rem; }
+.ai-news-article > p { max-width: 76ch; }
+.ai-news-meta, .ai-news-source span { color: var(--muted); font-size: .85rem; }
+.ai-news-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-top: .75rem; }
 .follow-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

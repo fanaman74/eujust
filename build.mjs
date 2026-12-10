@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { assembleStaticSite } from './scripts/static-output.mjs';
 import { BELGIAN_DATA_FILE, BELGIAN_SOURCE } from './belgian-laws.mjs';
+import { parliamentPdf } from './scripts/ai-news-sources.mjs';
 
 // The server caches assets, so use a new URL whenever their content changes.
 const versionedAssets = new Map(["styles.css", "pages.css", "pages.js", "main.js"].map((file) => {
@@ -12,6 +13,7 @@ const versionedAssets = new Map(["styles.css", "pages.css", "pages.js", "main.js
 const assetUrl = (file) => versionedAssets.get(file);
 
 const site = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
+const news = JSON.parse(fs.readFileSync("data/ai-news.json", "utf8"));
 const cases = site.cases;
 const topics = site.topics;
 const topicBySlug = Object.fromEntries(topics.map((topic) => [topic.slug, topic]));
@@ -76,7 +78,8 @@ const navItems = [
   { key: "decisions", label: "Selected records", href: "decisions/index.html", children: [
     { key: "discharge", label: "Budget discharge", href: "discharge/index.html" }
   ] },
-  { key: "belgian-law", label: "Belgian Law", href: "belgian-law/index.html" }
+  { key: "belgian-law", label: "Belgian Law", href: "belgian-law/index.html" },
+  { key: "ai-news", label: "AI News", href: "ai-news/index.html" }
 ];
 
 function brand(root) {
@@ -155,6 +158,7 @@ function footer(root) {
         <li><a href="${root}decisions/index.html">Selected records</a></li>
         <li class="colophon__child"><a href="${root}discharge/index.html">Budget discharge</a></li>
         <li><a href="${root}belgian-law/index.html">Belgian Law</a></li>
+        <li><a href="${root}ai-news/index.html">AI News</a></li>
       </ul>
     </nav>
     <nav class="colophon__nav" aria-labelledby="footer-operations">
@@ -258,15 +262,15 @@ function pageHero({
     ${crumbs(root, breadcrumb.length ? breadcrumb : [{ label: "Home", href: "index.html" }])}
     <div class="page-hero__grid">
       <div class="page-hero__copy">
-        ${kicker ? `<p class="section-index"><span>${esc(index)}</span> ${esc(kicker)}</p>` : ""}
+${kicker ? `        <p class="section-index"><span>${esc(index)}</span> ${esc(kicker)}</p>` : ""}
         <h1>${title}</h1>
       </div>
       <div class="page-hero__aside">
         <p class="page-hero__lede">${lede}</p>
-        ${stats.length ? `<dl class="page-stats">${stats
+${stats.length ? `        <dl class="page-stats">${stats
           .map((stat) => `<div><dt>${esc(stat.label)}</dt><dd>${stat.value}</dd></div>`)
           .join("")}</dl>` : ""}
-        ${aside}
+${aside ? `        ${aside}` : ""}
       </div>
     </div>
     <div class="page-hero__rule" aria-hidden="true"></div>
@@ -1097,6 +1101,7 @@ function dischargePage() {
       <div class="panel-heading"><p class="section-index"><span>02</span> Official material</p><span class="panel-rule"></span></div>
       <h2>Open the <span class="marker">paper trail.</span></h2>
       <ul class="doc-list">${docs}</ul>
+      <p><a class="text-link" href="${root}ai-news/index.html">Joint undertaking discharge texts and reviews ${icon("arrow")}</a></p>
     </div>
 
     <div class="section-top"><p class="section-index"><span>03</span> Follow-up</p><span class="section-top__note">Previous cycle · FY2023</span></div>
@@ -1393,6 +1398,34 @@ function belgianLawPage() {
    OUTPUT
    ============================================================ */
 
+function aiNewsPage() {
+  const root = "../";
+  const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
+  const articles = [...news].sort((a, b) => b.adoptedOn.localeCompare(a.adoptedOn) || a.id.localeCompare(b.id))
+    .map((entry) => `<article class="paper-panel ai-news-article" id="${attr(entry.id)}">
+      <p class="ai-news-meta"><time datetime="${attr(entry.adoptedOn)}">${esc(date.format(new Date(entry.adoptedOn)))}</time> · ${esc(entry.id)} · ${esc(entry.procedure)}</p>
+      <h2>${esc(entry.title)}</h2>
+      <h3>What Parliament adopted</h3>
+      <p>${esc(entry.summary)}</p>
+      <p class="ai-news-source">${sourceLink(parliamentPdf(entry.id), "Official Parliament text (PDF)", { className: "text-link" })}<span>${esc(entry.references.join(" · "))}</span></p>
+      <h3>Trade union perspective</h3>
+      <p>${esc(entry.opinion)}</p>
+    </article>`).join("\n");
+
+  return shell({
+    root, title: "AI News — EU JUST", active: "ai-news", page: "ai-news",
+    description: "European Parliament documents on joint undertaking discharge, with AI-generated analysis from a trade union perspective.",
+    body: `${pageHero({
+      root, title: 'AI <span class="marker">News.</span>', bgword: "NEWS",
+      lede: "Parliament’s budget discharge texts on EU joint undertakings, with AI-generated analysis from a trade union communications perspective.",
+      breadcrumb: [{ label: "Home", href: "index.html" }, { label: "AI News" }]
+    })}
+    <section class="wrap page-section ai-news-feed" aria-label="Parliament documents and reviews">
+      ${articles || "<p>No documents have been reviewed yet.</p>"}
+    </section>`
+  });
+}
+
 /** @type {string[]} */
 const publishedPages = [];
 /** @param {string} file @param {string} html */
@@ -1460,6 +1493,7 @@ for (const topic of topics) writePage(`topics/${topic.slug}/index.html`, topicPa
 writePage("rules/index.html", rulesPage());
 writePage("decisions/index.html", decisionsPage());
 writePage("discharge/index.html", dischargePage());
+writePage("ai-news/index.html", aiNewsPage());
 writePage("monitoring/index.html", monitoringPage());
 writePage("belgian-law/index.html", belgianLawPage());
 writePage("privacy/index.html", shell({
@@ -1476,6 +1510,7 @@ const sitemapUrls = [
   "rules/",
   "decisions/",
   "discharge/",
+  "ai-news/",
   "belgian-law/",
   "topics/",
   "monitoring/",
