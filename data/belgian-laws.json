@@ -1,5 +1,43 @@
 {
-  "checkedOn": "2026-11-30",
-  "through": "2026-11-23",
-  "records": []
+  "checkedOn": "2026-12-12",
+  "through": "2026-12-11",
+  "records": [
+    {
+      "numac": "2026008715",
+      "type": "Loi",
+      "title": "Loi relative à la mise en concordance des dispositions légales en vigueur de la Justice avec le Code pénal du 29 février 2024 II. - Traduction allemande",
+      "publicationDate": "2026-12-10",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-10&lg_txt=f&caller=sum&s_editie=1&2026008715=2&numac_search=2026008715&view_numac="
+    },
+    {
+      "numac": "2026202995",
+      "type": "Arrêté royal",
+      "title": "Arrêté royal fixant les conditions concernant l'expérience et la formation auxquelles doivent satisfaire les inspecteurs sociaux de la Direction générale Contrôle des lois sociales du Service public fédéral Emploi, Travail et Concertation sociale pour être revêtus de la qualité d'officier de police judiciaire par le Roi, en matière de réglementations nationales et européennes relatives au contrôle du transport routier, pris en exécution de l'article 50, alinéa 2, du Code pénal social",
+      "publicationDate": "2026-12-10",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-10&lg_txt=f&caller=sum&s_editie=1&2026202995=3&numac_search=2026202995&view_numac="
+    }
+  ],
+  "runs": [
+    {
+      "startedAt": "2026-12-12T16:14:58.148Z",
+      "day": "2026-12-12",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 2,
+          "new": 2,
+          "failed": 0,
+          "note": "Indexed through 2026-12-11; 2 title matches, 2 new"
+        }
+      ]
+    }
+  ]
 }

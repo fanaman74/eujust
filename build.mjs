@@ -24,6 +24,15 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const lastRunLog = (() => {
   try { return JSON.parse(fs.readFileSync("data/monitoring.json", "utf8")); } catch { return { runs: [] }; }
 })();
+const belgianData = JSON.parse(fs.readFileSync(BELGIAN_DATA_FILE, "utf8"));
+const sourceRuns = [...(lastRunLog.runs || []), ...(belgianData.runs || [])]
+  .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+const latestSourceReports = new Map();
+for (const run of sourceRuns) {
+  for (const source of run.sources || []) {
+    if (!latestSourceReports.has(source.key)) latestSourceReports.set(source.key, { run, source });
+  }
+}
 const feedCheckedISO = lastRunLog.runs?.[0]?.day || site.generatedAt;
 const feedCheckedDate = new Date(feedCheckedISO + "T00:00:00Z");
 const feedCheckedShort = `${String(feedCheckedDate.getUTCDate()).padStart(2, "0")}.${String(feedCheckedDate.getUTCMonth() + 1).padStart(2, "0")}.${String(feedCheckedDate.getUTCFullYear()).slice(2)}`;
@@ -1140,17 +1149,6 @@ function dischargePage() {
    MONITORING
    ============================================================ */
 
-/* Monitoring page data: prefer the real daily-check log, fall back to the captured snapshot. */
-const monitoringLog = (() => {
-  try {
-    const file = "data/monitoring.json";
-    if (!fs.existsSync(file)) return null;
-    return JSON.parse(fs.readFileSync(file, "utf8"));
-  } catch {
-    return null;
-  }
-})();
-
 /* Rulings the daily check found by metadata but which have no described record yet. */
 const inbox = (() => {
   try {
@@ -1162,10 +1160,10 @@ const inbox = (() => {
 
 function monitoringView() {
   const base = site.monitoring;
-  const runs = monitoringLog?.runs || [];
+  const runs = sourceRuns;
   if (!runs.length) return { ...base, live: false };
 
-  const timezone = monitoringLog.schedule?.timezone || "Europe/Brussels";
+  const timezone = lastRunLog.schedule?.timezone || "Europe/Brussels";
   const stamp = (iso) => {
     const value = new Date(iso);
     const date = new Intl.DateTimeFormat("en-GB", { timeZone: timezone, day: "numeric", month: "short", year: "numeric" }).format(value);
@@ -1187,7 +1185,7 @@ function monitoringView() {
         note: source.note || "",
       };
       rows.push(row);
-      if (!latestBySource.has(row.source)) latestBySource.set(row.source, row);
+      if (!latestBySource.has(source.key)) latestBySource.set(source.key, row);
     }
   }
 
@@ -1196,12 +1194,13 @@ function monitoringView() {
     (acc, row) => ({ discovered: acc.discovered + row.discovered, new: acc.new + row.new, failed: acc.failed + row.failed }),
     { discovered: 0, new: 0, failed: 0 }
   );
-  const clean = runs.find((run) => (run.sources || []).every((source) => source.status !== "Failed"));
+  const clean = lastRunLog.runs?.find((run) => run.sources?.filter((source) => source.key !== BELGIAN_SOURCE.key)
+    .every((source) => source.status !== "Failed"));
 
   return {
     ...base,
     live: true,
-    schedule: monitoringLog.schedule || base.schedule,
+    schedule: lastRunLog.schedule || base.schedule,
     lastChecked: stamp(runs[0].startedAt),
     lastSuccess: clean ? stamp(clean.startedAt) : "Never",
     sources: latest,
@@ -1249,7 +1248,7 @@ function monitoringPage() {
     kicker: "Operations",
     title: `Source <span class="marker">monitoring.</span>`,
     lede: data.live
-      ? "A scheduled check reads the official sources and records every attempt, including partial failures. A run that fails is logged and exits nonzero."
+      ? "Scheduled checks record each attempt to read EUR-Lex and the Belgian Official Gazette, including failures."
       : "The collection worker checks official sources and records every attempt, including partial failures. This static edition replays the latest captured run.",
     stats,
     bgword: "MONITOR",
@@ -1269,7 +1268,7 @@ function monitoringPage() {
         </div>
         <div class="monitor-sources">${sourceCards}</div>
         <p class="monitor-note"><a href="${root}belgian-law/index.html#belgian-new-laws">Belgian Official Gazette index coverage and updates</a></p>
-        <p class="monitor-note" id="monitor-note">${icon("terminal")} ${data.live ? `Scheduled check ${esc(data.schedule.time)} ${esc(data.schedule.timezone)} &middot; recorded by daily-check.mjs` : "Static replay. No live worker is attached to this edition."}</p>
+        <p class="monitor-note" id="monitor-note">${icon("terminal")} ${data.live ? `EUR-Lex runs through GitHub Actions. The Gazette runs separately at 08:45 Brussels time.` : "Static replay. No live worker is attached to this edition."}</p>
       </div>
     </div>
 
@@ -1282,7 +1281,7 @@ function monitoringPage() {
           <div><dt>Timezone</dt><dd>${esc(data.schedule.timezone)}</dd></div>
           <div><dt>Cadence</dt><dd>${data.live ? "Daily, GitHub Actions" : "Daily while the worker runs"}</dd></div>
           <div><dt>Last checked</dt><dd>${esc(data.lastChecked)}</dd></div>
-          <div><dt>Last successful run</dt><dd>${esc(data.lastSuccess || "Never")}</dd></div>
+          <div><dt>Last successful EUR-Lex run</dt><dd>${esc(data.lastSuccess || "Never")}</dd></div>
         </dl>
         <p class="small-note">${data.live ? "Runs as a scheduled GitHub Actions workflow: node daily-check.mjs at about 06:30 Europe/Brussels, then the run log is committed and the site redeploys. A failed source is recorded, the run fails and a GitHub issue is opened. If no check has run for 36 hours, every page shows a warning." : "The schedule only runs while the worker process is running. This static edition does not schedule checks."}</p>
       </section>
@@ -1339,9 +1338,8 @@ function monitoringPage() {
 
 function belgianLawPage() {
   const root = "../";
-  const data = JSON.parse(fs.readFileSync(BELGIAN_DATA_FILE, "utf8"));
-  const lastAttempt = lastRunLog.runs?.find((run) => run.sources?.some((source) => source.key === BELGIAN_SOURCE.key));
-  const source = lastAttempt?.sources.find((entry) => entry.key === BELGIAN_SOURCE.key);
+  const data = belgianData;
+  const { run: lastAttempt, source } = latestSourceReports.get(BELGIAN_SOURCE.key) || {};
   const records = data.records.map((entry) => `<article class="paper-panel belgian-law__record">
     <p><time datetime="${attr(entry.publicationDate)}">${esc(entry.publicationDate)}</time> · ${esc(entry.type)} · NUMAC ${esc(entry.numac)}</p>
     <h3><a href="${attr(entry.url)}">${esc(entry.title)} ${icon("arrow-ne")}</a></h3>
@@ -1442,7 +1440,7 @@ fs.writeFileSync(
   `window.EUJUST_FRESHNESS = ${JSON.stringify({
     lastCheck: latestRun?.startedAt || null,
     timezone: lastRunLog.schedule?.timezone || "Europe/Brussels",
-    failedSources: (latestRun?.sources || []).filter((source) => source.status === "Failed").map((source) => source.name)
+    failedSources: [...latestSourceReports.values()].filter(({ source }) => source.status === "Failed").map(({ source }) => source.name)
   })};\n`
 );
 
