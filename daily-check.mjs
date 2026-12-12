@@ -153,7 +153,7 @@ try {
 
 try {
   const previous = readJson(BELGIAN_DATA_FILE, { records: [] });
-  const { through, records } = await fetchBelgianLaws(day);
+  const { through, records } = await fetchBelgianLaws(day, fetch, previous.through);
   if (previous.through && through < previous.through) {
     throw new Error(`Latest indexed edition moved back from ${previous.through} to ${through}`);
   }

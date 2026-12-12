@@ -1376,11 +1376,11 @@ function belgianLawPage() {
 
   <section class="wrap page-section belgian-law" aria-labelledby="belgian-new-laws">
     <h2 class="section-title" id="belgian-new-laws">New laws and regulations</h2>
-    <p>Each daily check scans the previous 14 calendar days available in Etaamb’s index of the Belgian Official Gazette. Matches come from keywords in titles. The official text determines scope and when a measure applies.</p>
+    <p>Each daily check reads the Belgian Official Gazette’s edition summaries for the past 14 calendar days and catches up on missed editions. Matches come from keywords in titles. The official text determines scope and when a measure applies.</p>
     <div class="coverage-note">
       ${data.checkedOn ? `<p>Last successful check <time datetime="${attr(data.checkedOn)}">${esc(data.checkedOn)}</time>. Index covers editions through <time datetime="${attr(data.through)}">${esc(data.through)}</time>.</p>` : "<p>The first scheduled check is pending.</p>"}
       ${source?.status === "Failed" ? `<p>The latest scheduled check failed on ${esc(lastAttempt.day)}. Any result below comes from an earlier successful check.</p>` : ""}
-      <p><a href="https://etaamb.openjustice.be/fr/">Etaamb discovery index</a> · <a href="https://www.ejustice.just.fgov.be/cgi/welcome.pl">Belgian Official Gazette</a> · <a href="${root}monitoring/index.html">Daily run history</a></p>
+      <p><a href="https://www.ejustice.just.fgov.be/cgi/summary.pl?language=fr">Belgian Official Gazette summaries</a> · <a href="${root}monitoring/index.html">Daily run history</a></p>
     </div>
     <div class="belgian-law__updates">
       ${records || (data.checkedOn ? "<p>No matching titles have been collected yet.</p>" : "")}
