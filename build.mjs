@@ -1445,45 +1445,72 @@ fs.writeFileSync(
   })};\n`
 );
 
-function latestSectionUpdates() {
+function latestNewsItems() {
   const archived = new Set(cases.map((entry) => entry.celex));
   const sections = [
     ["Court rulings", [
-      ...cases.map((entry) => ({ title: entry.title, date: entry.dateISO, href: `cases/${entry.id}/index.html` })),
+      ...cases.map((entry) => ({
+        title: entry.title, date: entry.dateISO, href: `cases/${entry.id}/index.html`,
+        summary: entry.abstract || entry.subject
+      })),
       ...inbox.items.filter((entry) => !archived.has(entry.celex)).map((entry) => ({
-        title: `${entry.kind} in ${entry.caseNo}`, date: entry.dateISO, href: entry.url
+        title: `${entry.kind} in ${entry.caseNo}`, date: entry.dateISO, href: entry.url,
+        summary: `${entry.court} ${entry.kind.toLowerCase()} indexed by EUR-Lex. Open the case record for the ruling and related documents.`
       }))
     ]],
     ["Pending cases", (pending.cases || []).map((entry) => ({
       title: entry.defendant ? `${entry.caseNo} · ${entry.defendant}` : entry.caseNo,
-      date: entry.ojISO || entry.filedISO, href: `pending/index.html#pending-${entry.id}`
+      date: entry.ojISO || entry.filedISO, href: `pending/index.html#pending-${entry.id}`,
+      summary: `Application before the ${entry.court || "EU courts"}${entry.filedISO ? `, filed on ${shortDate(entry.filedISO)}` : ""}.`
+        + (entry.topics?.length ? ` EU JUST tags this case under ${entry.topics.map((topic) => `“${topic}”`).join(", ")}.` : "")
     }))],
     ["Rules & updates", site.rules.flatMap((group) => group.records.map((entry) => ({
-      title: entry.title, date: entry.dateISO, href: entry.href
+      title: entry.title, date: entry.dateISO, href: entry.href,
+      summary: entry.summary || `${group.title}. ${entry.kind || "Official record"}${entry.refs.length ? ` · ${entry.refs[0]}` : ""}.`
     })))],
-    ["Selected records", site.decisions.map((entry) => ({ title: entry.title, date: entry.dateISO, href: entry.href }))],
+    ["Selected records", site.decisions.map((entry) => ({
+      title: entry.title, date: entry.dateISO, href: entry.href, summary: entry.summary
+    }))],
     ["Budget discharge", [{
-      title: `${site.discharge.cycle} budget discharge`, date: site.discharge.decisionDateISO, href: "discharge/index.html#discharge-title"
+      title: `${site.discharge.cycle} budget discharge`, date: site.discharge.decisionDateISO, href: "discharge/index.html#discharge-title",
+      summary: site.discharge.context
     }]],
     ["Belgian Law", belgianData.records.map((entry) => ({
-      title: entry.title, date: entry.publicationDate, href: `belgian-law/index.html#numac-${entry.numac}`
+      title: entry.title, date: entry.publicationDate, href: `belgian-law/index.html#numac-${entry.numac}`,
+      summary: site.gazetteNewsSummaries?.[entry.numac] ||
+        `Official Gazette publication ${entry.numac}${entry.topics?.length ? `, filed under ${entry.topics.join(", ").toLowerCase()}` : ""}.`
     }))],
     ["AI News", news.map((entry) => ({
-      title: entry.title, date: entry.adoptedOn, href: `ai-news/index.html#${entry.id}`
+      title: entry.title, date: entry.adoptedOn, href: `ai-news/index.html#${entry.id}`, summary: entry.summary
     }))]
   ];
-  const newestFirst = (a, b) => b.date.localeCompare(a.date);
-  return sections.flatMap(([section, entries]) => {
-    const newest = entries.filter((entry) => /^\d{4}-\d{2}-\d{2}$/.test(entry.date)).sort(newestFirst)[0];
-    return newest ? [{ ...newest, section }] : [];
-  }).sort(newestFirst).slice(0, 4);
+  const updates = sections.flatMap(([section, entries]) => entries.map((entry) => ({ ...entry, section })))
+    .filter((entry) => /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.href.localeCompare(b.href));
+  const seen = new Set();
+  return updates.filter(({ href }) => {
+    if (seen.has(href)) return false;
+    seen.add(href);
+    return true;
+  }).slice(0, 4);
+}
+
+function newsSummary(text) {
+  const summary = clean(text);
+  if (summary.length <= 160) return summary;
+  const excerpt = summary.slice(0, 159);
+  const sentence = excerpt.lastIndexOf(". ");
+  if (sentence >= 65) return excerpt.slice(0, sentence + 1);
+  const space = excerpt.lastIndexOf(" ");
+  return excerpt.slice(0, space > 0 ? space : excerpt.length) + "…";
 }
 
 function renderHome() {
   const recent = [...cases].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 5);
-  const newsCards = latestSectionUpdates().map((entry) => `<a class="research-card" href="${attr(entry.href)}">
+  const newsCards = latestNewsItems().map((entry) => `<a class="research-card" href="${attr(entry.href)}">
             <div class="home-news__meta"><span>${esc(entry.section)}</span><time datetime="${attr(entry.date)}">${esc(newsDate.format(new Date(entry.date)))}</time></div>
             <h3>${esc(entry.title)}</h3>
+            <p>${esc(newsSummary(entry.summary))}</p>
           </a>`).join("\n          ");
   const topicCounts = topics.map((topic) => [topic, topic.cases.length]);
   const peakCount = Math.max(1, ...topicCounts.map(([, count]) => count));

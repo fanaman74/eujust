@@ -2636,6 +2636,7 @@ main#main:focus { outline: none; }
 .home-news__meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font: 500 .8rem/1.4 var(--mono); }
 .home-news__meta span { font-weight: 600; }
 .home-news__grid h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); overflow-wrap: anywhere; }
+.home-news__grid .research-card p { margin-top: auto; font-size: .9rem; }
 .research-card {
   display: flex;
   flex-direction: column;
