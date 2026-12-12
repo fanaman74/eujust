@@ -345,7 +345,7 @@ function pendingPage() {
     const entryDate = dateOf(entry);
     const search = [entry.caseNo, entry.court, entry.defendant || "", entry.lawyers || "", ...entryTopics].join(" ");
     const cardClass = `case-index-card${index % 9 === 0 ? " case-index-card--accent" : ""}`;
-    return `<li class="${cardClass}" data-pending-case data-topics="${attr(entryTopics.join("|"))}" data-court="${attr(entry.court || "")}" data-year="${attr(entryDate.slice(0, 4))}" data-month="${attr(entryDate.slice(5, 7))}" data-search="${attr(search)}">
+    return `<li class="${cardClass}" id="pending-${attr(entry.id)}" data-pending-case data-topics="${attr(entryTopics.join("|"))}" data-court="${attr(entry.court || "")}" data-year="${attr(entryDate.slice(0, 4))}" data-month="${attr(entryDate.slice(5, 7))}" data-search="${attr(search)}">
       <div class="case-index-card__top">
         <span class="case-index-card__no">Pending application</span>
         ${entry.ojISO ? `<time datetime="${attr(entry.ojISO)}">OJ ${esc(shortDate(entry.ojISO))}</time>` : `<span>OJ date not recorded</span>`}
@@ -1342,7 +1342,7 @@ function belgianLawPage() {
   const root = "../";
   const data = belgianData;
   const { run: lastAttempt, source } = latestSourceReports.get(BELGIAN_SOURCE.key) || {};
-  const records = data.records.map((entry) => `<article class="paper-panel belgian-law__record">
+  const records = data.records.map((entry) => `<article class="paper-panel belgian-law__record" id="numac-${attr(entry.numac)}">
     <p><time datetime="${attr(entry.publicationDate)}">${esc(entry.publicationDate)}</time> · ${esc(entry.type)} · NUMAC ${esc(entry.numac)}</p>
     <h3><a href="${attr(entry.url)}">${esc(entry.title)} ${icon("arrow-ne")}</a></h3>
     ${tagList(entry.topics, root)}
@@ -1445,10 +1445,44 @@ fs.writeFileSync(
   })};\n`
 );
 
+function latestSectionUpdates() {
+  const archived = new Set(cases.map((entry) => entry.celex));
+  const sections = [
+    ["Court rulings", [
+      ...cases.map((entry) => ({ title: entry.title, date: entry.dateISO, href: `cases/${entry.id}/index.html` })),
+      ...inbox.items.filter((entry) => !archived.has(entry.celex)).map((entry) => ({
+        title: `${entry.kind} in ${entry.caseNo}`, date: entry.dateISO, href: entry.url
+      }))
+    ]],
+    ["Pending cases", (pending.cases || []).map((entry) => ({
+      title: entry.defendant ? `${entry.caseNo} · ${entry.defendant}` : entry.caseNo,
+      date: entry.ojISO || entry.filedISO, href: `pending/index.html#pending-${entry.id}`
+    }))],
+    ["Rules & updates", site.rules.flatMap((group) => group.records.map((entry) => ({
+      title: entry.title, date: entry.dateISO, href: entry.href
+    })))],
+    ["Selected records", site.decisions.map((entry) => ({ title: entry.title, date: entry.dateISO, href: entry.href }))],
+    ["Budget discharge", [{
+      title: `${site.discharge.cycle} budget discharge`, date: site.discharge.decisionDateISO, href: "discharge/index.html#discharge-title"
+    }]],
+    ["Belgian Law", belgianData.records.map((entry) => ({
+      title: entry.title, date: entry.publicationDate, href: `belgian-law/index.html#numac-${entry.numac}`
+    }))],
+    ["AI News", news.map((entry) => ({
+      title: entry.title, date: entry.adoptedOn, href: `ai-news/index.html#${entry.id}`
+    }))]
+  ];
+  const newestFirst = (a, b) => b.date.localeCompare(a.date);
+  return sections.flatMap(([section, entries]) => {
+    const newest = entries.filter((entry) => /^\d{4}-\d{2}-\d{2}$/.test(entry.date)).sort(newestFirst)[0];
+    return newest ? [{ ...newest, section }] : [];
+  }).sort(newestFirst).slice(0, 4);
+}
+
 function renderHome() {
   const recent = [...cases].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 5);
-  const newsCards = news.slice(0, 4).map((entry) => `<a class="research-card" href="ai-news/index.html#${attr(entry.id)}">
-            <time datetime="${attr(entry.adoptedOn)}">${esc(newsDate.format(new Date(entry.adoptedOn)))}</time>
+  const newsCards = latestSectionUpdates().map((entry) => `<a class="research-card" href="${attr(entry.href)}">
+            <div class="home-news__meta"><span>${esc(entry.section)}</span><time datetime="${attr(entry.date)}">${esc(newsDate.format(new Date(entry.date)))}</time></div>
             <h3>${esc(entry.title)}</h3>
           </a>`).join("\n          ");
   const topicCounts = topics.map((topic) => [topic, topic.cases.length]);

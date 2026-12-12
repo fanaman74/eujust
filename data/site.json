@@ -3229,6 +3229,7 @@
   "discharge": {
     "cycle": "FY2024",
     "decisionDate": "29 April 2026",
+    "decisionDateISO": "2026-04-29",
     "latest": "29 Apr 2026",
     "intro": "A clear record of how Parliament scrutinises EU budget execution, what it decided for 2024 and where to find the institutions’ replies and follow-up work.",
     "statuses": [
