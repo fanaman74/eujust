@@ -2627,6 +2627,14 @@ main#main:focus { outline: none; }
 .home-heading p { max-width: 37ch; }
 .home-card-grid, .research-steps { display: grid; gap: clamp(15px, 2vw, 24px); }
 .home-card-grid, .research-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-news__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(15px, 2vw, 24px);
+}
+.home-news__grid .research-card { min-height: 0; }
+.home-news__grid time { font: 500 .8rem/1.4 var(--mono); }
+.home-news__grid h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); overflow-wrap: anywhere; }
 .research-card {
   display: flex;
   flex-direction: column;

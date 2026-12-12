@@ -13,7 +13,9 @@ const versionedAssets = new Map(["styles.css", "pages.css", "pages.js", "main.js
 const assetUrl = (file) => versionedAssets.get(file);
 
 const site = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
-const news = JSON.parse(fs.readFileSync("data/ai-news.json", "utf8"));
+const news = JSON.parse(fs.readFileSync("data/ai-news.json", "utf8"))
+  .sort((a, b) => b.adoptedOn.localeCompare(a.adoptedOn) || a.id.localeCompare(b.id));
+const newsDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 const cases = site.cases;
 const topics = site.topics;
 const topicBySlug = Object.fromEntries(topics.map((topic) => [topic.slug, topic]));
@@ -1398,10 +1400,9 @@ function belgianLawPage() {
 
 function aiNewsPage() {
   const root = "../";
-  const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
-  const articles = [...news].sort((a, b) => b.adoptedOn.localeCompare(a.adoptedOn) || a.id.localeCompare(b.id))
+  const articles = news
     .map((entry) => `<article class="paper-panel ai-news-article" id="${attr(entry.id)}">
-      <p class="ai-news-meta"><time datetime="${attr(entry.adoptedOn)}">${esc(date.format(new Date(entry.adoptedOn)))}</time> · ${esc(entry.id)} · ${esc(entry.procedure)}</p>
+      <p class="ai-news-meta"><time datetime="${attr(entry.adoptedOn)}">${esc(newsDate.format(new Date(entry.adoptedOn)))}</time> · ${esc(entry.id)} · ${esc(entry.procedure)}</p>
       <h2>${esc(entry.title)}</h2>
       <h3>What Parliament adopted</h3>
       <p>${esc(entry.summary)}</p>
@@ -1446,6 +1447,10 @@ fs.writeFileSync(
 
 function renderHome() {
   const recent = [...cases].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 5);
+  const newsCards = news.slice(0, 4).map((entry) => `<a class="research-card" href="ai-news/index.html#${attr(entry.id)}">
+            <time datetime="${attr(entry.adoptedOn)}">${esc(newsDate.format(new Date(entry.adoptedOn)))}</time>
+            <h3>${esc(entry.title)}</h3>
+          </a>`).join("\n          ");
   const topicCounts = topics.map((topic) => [topic, topic.cases.length]);
   const peakCount = Math.max(1, ...topicCounts.map(([, count]) => count));
   const topicBars = topicCounts.map(([topic, count]) => `<li>
@@ -1473,6 +1478,7 @@ function renderHome() {
     .replace(/(href|src)="(styles\.css|main\.js)(?:\?v=[a-f0-9]+)?"/g,
       (_, attribute, file) => `${attribute}="${assetUrl(file)}"`)
     .replace(/<header class="masthead">[\s\S]*?<\/header>/, () => header("", ""))
+    .replace(/<!-- latest-news:start -->[\s\S]*?<!-- latest-news:end -->/, () => `<!-- latest-news:start -->\n          ${newsCards || "<p>No news has been published yet.</p>"}\n          <!-- latest-news:end -->`)
     .replace(/<!-- archive-preview:start -->[\s\S]*?<!-- archive-preview:end -->/, () => `<!-- archive-preview:start -->\n            ${chart}\n            <!-- archive-preview:end -->`)
     .replace(/<!-- latest-rulings:start -->[\s\S]*?<!-- latest-rulings:end -->/, () => `<!-- latest-rulings:start -->\n          ${cards || "<p>No court rulings are on record yet.</p>"}\n          <!-- latest-rulings:end -->`)
     .replace(/(Feed checked <time datetime=")[^"]+(">)[^<]+/, `$1${feedCheckedISO}$2${feedCheckedShort}`)
