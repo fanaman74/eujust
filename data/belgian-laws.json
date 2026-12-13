@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-13",
   "through": "2026-12-11",
   "records": [
     {
@@ -24,6 +24,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-13T07:45:34.511Z",
+      "day": "2026-12-13",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 2,
+          "new": 0,
+          "failed": 0,
+          "note": "Indexed through 2026-12-11; 2 title matches, 0 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-12T16:14:58.148Z",
       "day": "2026-12-12",
