@@ -1,6 +1,6 @@
 {
-  "checkedOn": "2026-12-13",
-  "through": "2026-12-11",
+  "checkedOn": "2026-12-14",
+  "through": "2026-12-14",
   "records": [
     {
       "numac": "2026008715",
@@ -24,6 +24,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-14T07:45:30.997Z",
+      "day": "2026-12-14",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 2,
+          "new": 0,
+          "failed": 0,
+          "note": "Indexed through 2026-12-14; 2 title matches, 0 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-13T07:45:34.511Z",
       "day": "2026-12-13",
