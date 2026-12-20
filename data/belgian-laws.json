@@ -1,7 +1,17 @@
 {
-  "checkedOn": "2026-12-14",
-  "through": "2026-12-14",
+  "checkedOn": "2026-12-20",
+  "through": "2026-12-18",
   "records": [
+    {
+      "numac": "2026009139",
+      "type": "Loi",
+      "title": "Loi relative au traitement de données à caractère personnel lors de la participation à une concertation organisée sur la base de l'article 458ter du Code pénal. - Traduction allemande",
+      "publicationDate": "2026-12-17",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-17&lg_txt=f&caller=sum&s_editie=1&2026009139=3&numac_search=2026009139&view_numac="
+    },
     {
       "numac": "2026008715",
       "type": "Loi",
@@ -24,6 +34,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-20T07:45:24.063Z",
+      "day": "2026-12-20",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 3,
+          "new": 1,
+          "failed": 0,
+          "note": "Indexed through 2026-12-18; 3 title matches, 1 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-14T07:45:30.997Z",
       "day": "2026-12-14",
