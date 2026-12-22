@@ -1,7 +1,27 @@
 {
-  "checkedOn": "2026-12-21",
-  "through": "2026-12-21",
+  "checkedOn": "2026-12-22",
+  "through": "2026-12-22",
   "records": [
+    {
+      "numac": "2026008673",
+      "type": "Décret",
+      "title": "Décret portant assentiment à l'Accord de coopération du 19 juin 2026 entre l'État fédéral et la Communauté flamande relatif à l'accompagnement et au traitement des personnes suspectées, inculpées, accusées, condamnées ou internées pour des infractions sexuelles",
+      "publicationDate": "2026-12-22",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-22&lg_txt=f&caller=sum&s_editie=1&2026008673=7&numac_search=2026008673&view_numac="
+    },
+    {
+      "numac": "2026009485",
+      "type": "Loi",
+      "title": "Loi portant assentiment à l'accord de coopération du 19 juin 2026 entre l'État fédéral et la Communauté flamande relatif à l'accompagnement et au traitement des personnes suspectées, inculpées, accusées, condamnées ou internées pour des infractions sexuelles",
+      "publicationDate": "2026-12-22",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-22&lg_txt=f&caller=sum&s_editie=1&2026009485=1&numac_search=2026009485&view_numac="
+    },
     {
       "numac": "2026009139",
       "type": "Loi",
@@ -34,6 +54,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-22T07:45:22.771Z",
+      "day": "2026-12-22",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 5,
+          "new": 2,
+          "failed": 0,
+          "note": "Indexed through 2026-12-22; 5 title matches, 2 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-21T07:45:20.191Z",
       "day": "2026-12-21",
