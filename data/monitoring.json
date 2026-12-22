@@ -1,11 +1,36 @@
 {
-  "updatedAt": "2026-12-21T13:26:24.502Z",
+  "updatedAt": "2026-12-22T12:54:56.073Z",
   "schedule": {
     "time": "06:30",
     "timezone": "Europe/Brussels",
     "cadence": "Daily"
   },
   "runs": [
+    {
+      "startedAt": "2026-12-22T12:54:56.073Z",
+      "day": "2026-12-22",
+      "durationMs": 29511,
+      "sources": [
+        {
+          "key": "eurlex-tn",
+          "name": "EUR-Lex / Cellar SPARQL — pending actions",
+          "status": "Success",
+          "discovered": 203,
+          "new": 4,
+          "failed": 0,
+          "note": "new: T-721/26, T-708/26, T-709/26, T-627/26"
+        },
+        {
+          "key": "eurlex-tj",
+          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
+          "status": "Success",
+          "discovered": 5,
+          "new": 5,
+          "failed": 0,
+          "note": "new: T-710/25, T-141/24, T-385/25, T-418/25 +1"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-21T13:26:24.502Z",
       "day": "2026-12-21",
@@ -1095,31 +1120,6 @@
           "new": 7,
           "failed": 0,
           "note": "new: T-418/25, T-191/25, T-355/24, T-275/25 +3"
-        }
-      ]
-    },
-    {
-      "startedAt": "2026-10-25T09:41:07.478Z",
-      "day": "2026-10-25",
-      "durationMs": 9167,
-      "sources": [
-        {
-          "key": "eurlex-tn",
-          "name": "EUR-Lex / Cellar SPARQL — pending actions",
-          "status": "Success",
-          "discovered": 185,
-          "new": 0,
-          "failed": 0,
-          "note": "185 actions in scope, none new"
-        },
-        {
-          "key": "eurlex-tj",
-          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
-          "status": "Success",
-          "discovered": 5,
-          "new": 4,
-          "failed": 0,
-          "note": "new: T-537/24, T-506/25, T-408/25, T-436/26"
         }
       ]
     }
