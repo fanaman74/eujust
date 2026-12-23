@@ -1,7 +1,17 @@
 {
-  "checkedOn": "2026-12-22",
-  "through": "2026-12-22",
+  "checkedOn": "2026-12-23",
+  "through": "2026-12-23",
   "records": [
+    {
+      "numac": "2026008843",
+      "type": "Loi",
+      "title": "Loi visant à aggraver les peines en matière de trafic de drogue, de trafic d'armes, d'organisation criminelle et de blanchiment et visant à mettre en concordance la loi du 24 février 1921 concernant le trafic des substances vénéneuses, soporifiques, stupéfiantes, psychotropes, désinfectantes ou antiseptiques et des substances pouvant servir à la fabrication illicite de substances stupéfiantes et psychotropes et la loi du 8 juin 2006 réglant des activités économiques et individuelles avec des armes avec le Code pénal du 29 février 2024. - Coordination officieuse en langue allemande",
+      "publicationDate": "2026-12-23",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-23&lg_txt=f&caller=sum&s_editie=1&2026008843=8&numac_search=2026008843&view_numac="
+    },
     {
       "numac": "2026008673",
       "type": "Décret",
@@ -54,6 +64,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-23T07:45:24.520Z",
+      "day": "2026-12-23",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 6,
+          "new": 1,
+          "failed": 0,
+          "note": "Indexed through 2026-12-23; 6 title matches, 1 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-22T07:45:22.771Z",
       "day": "2026-12-22",
