@@ -1,11 +1,36 @@
 {
-  "updatedAt": "2026-12-24T12:44:24.551Z",
+  "updatedAt": "2026-12-25T12:30:53.658Z",
   "schedule": {
     "time": "06:30",
     "timezone": "Europe/Brussels",
     "cadence": "Daily"
   },
   "runs": [
+    {
+      "startedAt": "2026-12-25T12:30:53.658Z",
+      "day": "2026-12-25",
+      "durationMs": 1432,
+      "sources": [
+        {
+          "key": "eurlex-tn",
+          "name": "EUR-Lex / Cellar SPARQL — pending actions",
+          "status": "Success",
+          "discovered": 199,
+          "new": 0,
+          "failed": 0,
+          "note": "199 actions in scope, none new"
+        },
+        {
+          "key": "eurlex-tj",
+          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
+          "status": "Success",
+          "discovered": 5,
+          "new": 5,
+          "failed": 0,
+          "note": "new: T-710/25, T-141/24, T-385/25, T-418/25 +1"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-24T12:44:24.551Z",
       "day": "2026-12-24",
@@ -1086,31 +1111,6 @@
           "new": 0,
           "failed": 0,
           "note": "189 actions in scope, none new"
-        },
-        {
-          "key": "eurlex-tj",
-          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
-          "status": "Success",
-          "discovered": 9,
-          "new": 8,
-          "failed": 0,
-          "note": "new: T-418/25, T-560/25, T-191/25, T-355/24 +4"
-        }
-      ]
-    },
-    {
-      "startedAt": "2026-11-17T14:48:22.402Z",
-      "day": "2026-11-17",
-      "durationMs": 13117,
-      "sources": [
-        {
-          "key": "eurlex-tn",
-          "name": "EUR-Lex / Cellar SPARQL — pending actions",
-          "status": "Success",
-          "discovered": 189,
-          "new": 2,
-          "failed": 0,
-          "note": "new: T-653/26, T-658/26"
         },
         {
           "key": "eurlex-tj",
