@@ -1,7 +1,17 @@
 {
-  "checkedOn": "2026-12-28",
-  "through": "2026-12-28",
+  "checkedOn": "2026-12-29",
+  "through": "2026-12-29",
   "records": [
+    {
+      "numac": "2026009616",
+      "type": "Loi",
+      "title": "Loi spéciale relative à la mise en concordance de dispositions légales diverses en vigueur avec le Code pénal du 29 février 2024. - Traduction allemande",
+      "publicationDate": "2026-12-29",
+      "topics": [
+        "Criminal law and sexual misconduct"
+      ],
+      "url": "https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=2026-12-29&lg_txt=f&caller=sum&s_editie=1&2026009616=6&numac_search=2026009616&view_numac="
+    },
     {
       "numac": "2026008843",
       "type": "Loi",
@@ -64,6 +74,21 @@
     }
   ],
   "runs": [
+    {
+      "startedAt": "2026-12-29T07:45:24.329Z",
+      "day": "2026-12-29",
+      "sources": [
+        {
+          "key": "belgian-gazette",
+          "name": "Belgian Official Gazette — official edition summaries",
+          "status": "Success",
+          "discovered": 5,
+          "new": 1,
+          "failed": 0,
+          "note": "Indexed through 2026-12-29; 5 title matches, 1 new"
+        }
+      ]
+    },
     {
       "startedAt": "2026-12-28T07:45:22.508Z",
       "day": "2026-12-28",
