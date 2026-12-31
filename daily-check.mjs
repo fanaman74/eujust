@@ -11,6 +11,7 @@
 // new staff judgments/orders into data/inbox.json, appends a run to
 // data/monitoring.json, then rebuilds the site.
 
+import { readPending, reconcilePending } from "./pending-snapshot.mjs";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fetchPending, fetchPendingDetails, fetchRulings } from "./sources.mjs";
@@ -56,7 +57,7 @@ const sources = [];
 /* ---------- source 1: pending actions ---------- */
 
 try {
-  const previous = readJson(PENDING_FILE, { cases: [] });
+  const previous = { cases: readPending(PENDING_FILE) };
   const known = new Set((previous.cases || []).map((entry) => entry.id));
   const { cases: fetchedCases } = await fetchPending();
   const fresh = fetchedCases.filter((entry) => !known.has(entry.id));
@@ -70,17 +71,15 @@ try {
     }
   }
   const oldById = new Map((previous.cases || []).map((entry) => [entry.id, entry]));
-  const cases = fetchedCases.map((entry) => {
+  const enriched = fetchedCases.map((entry) => {
     const previousEntry = oldById.get(entry.id);
     const lawyers = entry.lawyers || previousEntry?.lawyers;
     const defendant = entry.defendant || previousEntry?.defendant;
     return lawyers || defendant ? { ...entry, ...(lawyers ? { lawyers } : {}), ...(defendant ? { defendant } : {}) } : entry;
   });
 
-  // An empty or sharply smaller result is more likely a source fault than a real drop: keep the last good file.
-  if ((previous.cases || []).length >= 4 && cases.length < Math.ceil(previous.cases.length / 2)) {
-    throw new Error(`pending list shrank from ${previous.cases.length} to ${cases.length}; kept previous file`);
-  }
+  const { cases, status, discovered, failed, warning } = reconcilePending(previous.cases, enriched);
+  if (warning) console.warn(warning);
   writeJson(PENDING_FILE, {
     generatedAt: day,
     source: "EUR-Lex / Cellar SPARQL — OJ C notices of actions brought (CELEX …TN…)",
@@ -91,11 +90,11 @@ try {
   sources.push({
     key: "eurlex-tn",
     name: "EUR-Lex / Cellar SPARQL — pending actions",
-    status: "Success",
-    discovered: cases.length,
+    status,
+    discovered,
     new: fresh.length,
-    failed: 0,
-    note: fresh.length ? `new: ${refs(fresh)}` : `${cases.length} actions in scope, none new`,
+    failed,
+    note: warning || (fresh.length ? `new: ${refs(fresh)}` : `${cases.length} actions in scope, none new`),
   });
   console.log(`pending actions: ${cases.length} in scope, ${fresh.length} new`);
 } catch (error) {
@@ -165,7 +164,7 @@ const entry = {
 const runs = [entry, ...(log.runs || [])].slice(0, KEEP_RUNS);
 writeJson(LOG_FILE, { updatedAt: startedAt.toISOString(), schedule: SCHEDULE, runs });
 
-const failed = sources.filter((source) => source.status === "Failed").length;
+const failed = sources.filter((source) => source.status !== "Success").length;
 console.log(`run recorded: ${sources.length - failed}/${sources.length} sources ok, ${Date.now() - started}ms`);
 
 /* ---------- rebuild ---------- */

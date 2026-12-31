@@ -14,11 +14,11 @@
         {
           "key": "eurlex-tn",
           "name": "EUR-Lex / Cellar SPARQL — pending actions",
-          "status": "Success",
+          "status": "Partial",
           "discovered": 199,
           "new": 0,
-          "failed": 0,
-          "note": "199 actions in scope, none new"
+          "failed": 4,
+          "note": "Source omitted 4 notices. Retained pending review: T-721/26, T-708/26, T-709/26, T-627/26"
         },
         {
           "key": "eurlex-tj",

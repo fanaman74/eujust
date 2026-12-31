@@ -6,14 +6,14 @@
 //
 // The daily schedule runs this through daily-check.mjs; this is the manual entry point.
 
+import { readPending, reconcilePending } from "./pending-snapshot.mjs";
 import fs from "node:fs";
 import { fetchPending, CONCEPTS } from "./sources.mjs";
 
-let previous = { cases: [] };
-try { previous = JSON.parse(fs.readFileSync("data/pending.json", "utf8")); } catch { /* first harvest */ }
+const previous = { cases: readPending("data/pending.json") };
 const oldById = new Map((previous.cases || []).map((entry) => [entry.id, entry]));
 const { cases: fetchedCases } = await fetchPending();
-const cases = fetchedCases.map((record) => {
+const enriched = fetchedCases.map((record) => {
   const old = oldById.get(record.id);
   return old ? {
     ...record,
@@ -21,6 +21,11 @@ const cases = fetchedCases.map((record) => {
     ...(old.defendant ? { defendant: old.defendant } : {}),
   } : record;
 });
+const { cases, warning } = reconcilePending(previous.cases, enriched);
+if (warning) {
+  console.warn(warning);
+  process.exitCode = 1;
+}
 console.log(`${cases.length} pending actions in scope`);
 
 // Optional enrichment: the OJ notice text carries the parties and the pleas.

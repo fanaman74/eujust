@@ -1197,7 +1197,7 @@ function monitoringView() {
     { discovered: 0, new: 0, failed: 0 }
   );
   const clean = lastRunLog.runs?.find((run) => run.sources?.filter((source) => source.key !== BELGIAN_SOURCE.key)
-    .every((source) => source.status !== "Failed"));
+    .every((source) => source.status === "Success"));
 
   return {
     ...base,
