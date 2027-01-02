@@ -1,11 +1,36 @@
 {
-  "updatedAt": "2027-01-01T13:53:23.645Z",
+  "updatedAt": "2027-01-02T12:33:20.747Z",
   "schedule": {
     "time": "06:30",
     "timezone": "Europe/Brussels",
     "cadence": "Daily"
   },
   "runs": [
+    {
+      "startedAt": "2027-01-02T12:33:20.747Z",
+      "day": "2027-01-02",
+      "durationMs": 1842,
+      "sources": [
+        {
+          "key": "eurlex-tn",
+          "name": "EUR-Lex / Cellar SPARQL — pending actions",
+          "status": "Partial",
+          "discovered": 199,
+          "new": 0,
+          "failed": 4,
+          "note": "Source omitted 4 notices. Retained pending review: T-721/26, T-708/26, T-709/26, T-627/26"
+        },
+        {
+          "key": "eurlex-tj",
+          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
+          "status": "Success",
+          "discovered": 3,
+          "new": 3,
+          "failed": 0,
+          "note": "new: T-710/25, T-141/24, T-385/25"
+        }
+      ]
+    },
     {
       "startedAt": "2027-01-01T13:53:23.645Z",
       "day": "2027-01-01",
@@ -1077,31 +1102,6 @@
       "startedAt": "2026-11-26T15:38:09.116Z",
       "day": "2026-11-26",
       "durationMs": 1594,
-      "sources": [
-        {
-          "key": "eurlex-tn",
-          "name": "EUR-Lex / Cellar SPARQL — pending actions",
-          "status": "Success",
-          "discovered": 191,
-          "new": 0,
-          "failed": 0,
-          "note": "191 actions in scope, none new"
-        },
-        {
-          "key": "eurlex-tj",
-          "name": "EUR-Lex / Cellar SPARQL — staff judgments & orders",
-          "status": "Success",
-          "discovered": 11,
-          "new": 10,
-          "failed": 0,
-          "note": "new: T-710/25, T-141/24, T-385/25, T-418/25 +6"
-        }
-      ]
-    },
-    {
-      "startedAt": "2026-11-25T15:56:12.518Z",
-      "day": "2026-11-25",
-      "durationMs": 1701,
       "sources": [
         {
           "key": "eurlex-tn",
